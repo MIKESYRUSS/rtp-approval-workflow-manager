@@ -1,0 +1,116 @@
+om de l’application :
+RTP Approval Workflow Manager – Local & National (Belgium)
+
+🎯 Objectif :
+Créer une application web multilingue (FR 🇫🇷 + EN 🇬🇧) permettant de gérer l'intégralité du processus d’approbation des RTP (Request To Pay), pour :
+
+CMC Bruxelles (niveau local)
+
+BOT Belgique (niveau national)
+
+Elle doit assurer la traçabilité, la conformité, la transparence, et permettre la signature digitale obligatoire à chaque étape.
+
+🌍 Multilingue obligatoire
+Tous les textes, libellés, boutons, notifications et formulaires doivent être disponibles en français et en anglais
+
+L’utilisateur choisit sa langue dès la page d’accueil (🇫🇷 / 🇬🇧)
+
+Le contenu affiché s’adapte dynamiquement à la langue choisie
+
+Inclure une bibliothèque i18n ou gestion par fichiers JSON traduits
+
+🧾 Enregistrement obligatoire
+Chaque utilisateur doit s’enregistrer avant d’utiliser la plateforme.
+Champs requis à l'inscription :
+
+👤 Nom complet
+
+📞 Numéro de téléphone professionnel
+
+📧 Adresse email professionnelle
+
+🎓 Fonction / Titre
+
+🔒 Mot de passe
+
+🌐 Langue préférée : FR / EN
+
+📥 Questions à remplir lors de l’initiation d’un RTP
+Description du RTP / RTP Description
+
+Expliquer clairement la demande
+
+Justification du RTP / RTP Justification
+
+Pourquoi ce paiement est-il requis ?
+
+Montant / Amount (€)
+
+Montant TTC demandé
+
+Initiateur / Created By
+
+Renseigné automatiquement depuis le compte utilisateur (nom complet)
+
+Documents joints / Attachments
+
+Upload des fichiers justificatifs (PDF, Excel, etc.)
+
+🖊️ Signature obligatoire à chaque étape
+À chaque niveau du processus (initiation, validation, audit, approbation, paiement), une signature numérique sur écran (pad tactile ou souris) est obligatoire pour valider la progression du dossier.
+
+🧩 Étapes du workflow (automatisées avec rôles)
+🔹 CMC Bruxelles (Local)
+Initiation
+
+Validation secrétaire
+
+Confirmation budget
+
+Audit (optionnel)
+
+Approbation finale (Resident Pastor)
+
+Préparation paiement
+
+Exécution paiement
+
+🔸 BOT Belgique (National)
+Initiation (BOT Secretary)
+
+Validation (Assistant Pastor)
+
+Budget (National Committee)
+
+Audit (si déclenché)
+
+Approbation finale (BOT Chair + NP/MIS si CAPEX)
+
+Préparation paiement
+
+Paiement (National Treasurer)
+
+✅ Fonctionnalités attendues
+🔐 Authentification avec rôles
+
+✍️ Signature digitale intégrée (à chaque étape)
+
+📤 Upload de documents
+
+📊 Historique et statut en temps réel
+
+📧 Notifications email
+
+🗂 Export PDF complet avec signatures
+
+🌍 Bilingue FR / EN (dynamique)
+
+📦 Séparation des flux Local / National
+
+🧾 Tableau de bord avec filtres
+
+🧠 Journal d’audit automatique
+
+📌 Note de conformité intégrée dans l’app :
+FR 🇫🇷 : Toute demande de paiement doit être soumise via cette plateforme avec justificatifs, description et signatures obligatoires à chaque étape.
+EN 🇬🇧 : All payment requests must be submitted through this platform with supporting documents, a clear justification, and digital signatures at every stage.
