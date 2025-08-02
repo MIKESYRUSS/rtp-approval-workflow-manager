@@ -22,6 +22,34 @@ import { Label } from "@/components/ui/label";
 import { ArrowLeft, PenTool, Upload } from "lucide-react";
 import { Link } from "wouter";
 
+// Unit Beneficiary options
+const UNIT_BENEFICIARIES = [
+  "CMC/CMB",
+  "CHURCH OFFICE",
+  "CHURCH BOARD (CB)/BOT",
+  "USHERING UNIT",
+  "MEDICAL UNIT",
+  "SECURITY/PROTOCOL UNIT",
+  "CHOIR",
+  "SANCTUARY",
+  "MEDIA",
+  "TECHNICAL",
+  "FOLLOW UP",
+  "HOSPITALITY",
+  "CHILDREN DEPARTMENT",
+  "INTERPRETATION & TRANSLATION UNIT",
+  "TRANSPORT UNIT",
+  "SOUL WINNING UNIT",
+  "YAF CHURCH",
+  "AUDIT COMMITTEE -AC-",
+  "COUNCIL OF ELDERS -COE-",
+  "DEACONS BOARD",
+  "FINANCE TEAM",
+  "FINANCIAL MANAGEMENT COMMITTEE -FMC-",
+  "LOCAL CHURCH COUNCIL -LCC-",
+  "PASTORAL OVERSIGHT COMMITTEE -POC-"
+] as const;
+
 const rtpFormSchema = z.object({
   type: z.enum(["rof", "capex"]),
   level: z.enum(["local", "national"]),
@@ -29,6 +57,7 @@ const rtpFormSchema = z.object({
   justification: z.string().min(20, "Justification must be at least 20 characters"),
   amount: z.string().min(1, "Amount is required"),
   budgetCategory: z.string().min(1, "Budget category is required"),
+  unitBeneficiary: z.string().min(1, "Unit beneficiary is required"),
 });
 
 type RtpFormData = z.infer<typeof rtpFormSchema>;
@@ -51,6 +80,7 @@ export default function NewRTP() {
       justification: "",
       amount: "",
       budgetCategory: "",
+      unitBeneficiary: "",
     },
   });
 
@@ -328,6 +358,32 @@ export default function NewRTP() {
                     )}
                   />
                 </div>
+
+                {/* Unit Beneficiary */}
+                <FormField
+                  control={form.control}
+                  name="unitBeneficiary"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Unit Beneficiary</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select unit beneficiary" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {UNIT_BENEFICIARIES.map((unit) => (
+                            <SelectItem key={unit} value={unit}>
+                              {unit}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
                 {/* File Attachments */}
                 <div>
