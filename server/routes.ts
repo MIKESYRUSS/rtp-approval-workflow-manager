@@ -1,0 +1,257 @@
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import { storage } from "./storage";
+import { setupAuth, isAuthenticated } from "./replitAuth";
+import { insertRtpSchema, insertAttachmentSchema, insertWorkflowStepSchema, updateWorkflowStepSchema } from "@shared/schema";
+import multer from "multer";
+import path from "path";
+import { nanoid } from "nanoid";
+
+// Configure multer for file uploads
+const upload = multer({
+  dest: 'uploads/',
+  limits: {
+    fileSize: 10 * 1024 * 1024, // 10MB limit
+  },
+  fileFilter: (req, file, cb) => {
+    const allowedTypes = /pdf|xlsx?|docx?|jpe?g|png/;
+    const extname = allowedTypes.test(path.extname(file.originalname).toLowerCase());
+    const mimetype = allowedTypes.test(file.mimetype);
+    
+    if (mimetype && extname) {
+      return cb(null, true);
+    } else {
+      cb(new Error('Invalid file type. Only PDF, Excel, Word, and image files are allowed.'));
+    }
+  }
+});
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  // Auth middleware
+  await setupAuth(app);
+
+  // Auth routes
+  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      res.json(user);
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
+
+  // RTP routes
+  app.post('/api/rtps', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const rtpData = insertRtpSchema.parse({
+        ...req.body,
+        initiatorId: userId,
+      });
+      
+      const rtp = await storage.createRtp(rtpData);
+      
+      // Create initial workflow steps based on type and level
+      const workflowSteps = getWorkflowSteps(rtp.type, rtp.level);
+      for (let index = 0; index < workflowSteps.length; index++) {
+        const step = workflowSteps[index];
+        await storage.createWorkflowStep({
+          rtpId: rtp.id,
+          stepName: step.name,
+          stepOrder: String(index + 1),
+          assignedToRole: step.role,
+          status: index === 0 ? "in_progress" : "pending",
+        });
+      }
+      
+      // Log audit trail
+      await storage.createAuditLog({
+        rtpId: rtp.id,
+        userId,
+        action: "RTP_CREATED",
+        details: `Created RTP ${rtp.rtpNumber} for ${rtp.amount}€`,
+        ipAddress: req.ip,
+        userAgent: req.get('User-Agent'),
+      });
+      
+      res.json(rtp);
+    } catch (error) {
+      console.error("Error creating RTP:", error);
+      res.status(400).json({ message: "Failed to create RTP" });
+    }
+  });
+
+  app.get('/api/rtps', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { level, status, my } = req.query;
+      
+      const filters: any = {};
+      if (level) filters.level = level;
+      if (status) filters.status = status;
+      if (my === 'true') filters.initiatorId = userId;
+      
+      const rtps = await storage.getRtps(filters);
+      res.json(rtps);
+    } catch (error) {
+      console.error("Error fetching RTPs:", error);
+      res.status(500).json({ message: "Failed to fetch RTPs" });
+    }
+  });
+
+  app.get('/api/rtps/:id', isAuthenticated, async (req, res) => {
+    try {
+      const rtp = await storage.getRtp(req.params.id);
+      if (!rtp) {
+        return res.status(404).json({ message: "RTP not found" });
+      }
+      
+      const [attachments, workflowSteps] = await Promise.all([
+        storage.getRtpAttachments(rtp.id),
+        storage.getRtpWorkflowSteps(rtp.id),
+      ]);
+      
+      res.json({ ...rtp, attachments, workflowSteps });
+    } catch (error) {
+      console.error("Error fetching RTP:", error);
+      res.status(500).json({ message: "Failed to fetch RTP" });
+    }
+  });
+
+  // File upload routes
+  app.post('/api/rtps/:id/attachments', isAuthenticated, upload.array('files'), async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const rtpId = req.params.id;
+      const files = req.files as Express.Multer.File[];
+      
+      if (!files || files.length === 0) {
+        return res.status(400).json({ message: "No files uploaded" });
+      }
+      
+      const attachments = [];
+      for (const file of files) {
+        const attachment = await storage.createAttachment({
+          rtpId,
+          fileName: file.filename,
+          originalName: file.originalname,
+          fileType: file.mimetype,
+          fileSize: String(file.size),
+          filePath: file.path,
+          uploadedBy: userId,
+        });
+        attachments.push(attachment);
+      }
+      
+      // Log audit trail
+      await storage.createAuditLog({
+        rtpId,
+        userId,
+        action: "FILES_UPLOADED",
+        details: `Uploaded ${files.length} file(s)`,
+        ipAddress: req.ip,
+        userAgent: req.get('User-Agent'),
+      });
+      
+      res.json(attachments);
+    } catch (error) {
+      console.error("Error uploading files:", error);
+      res.status(500).json({ message: "Failed to upload files" });
+    }
+  });
+
+  // Workflow routes
+  app.put('/api/workflow-steps/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const stepId = req.params.id;
+      const updateData = updateWorkflowStepSchema.parse(req.body);
+      
+      if (updateData.status === 'completed') {
+        updateData.completedById = userId;
+        updateData.completedAt = new Date();
+      }
+      
+      await storage.updateWorkflowStep(stepId, updateData);
+      
+      // Log audit trail
+      await storage.createAuditLog({
+        userId,
+        action: "WORKFLOW_STEP_UPDATED",
+        details: `Updated workflow step: ${updateData.status}`,
+        ipAddress: req.ip,
+        userAgent: req.get('User-Agent'),
+      });
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error updating workflow step:", error);
+      res.status(400).json({ message: "Failed to update workflow step" });
+    }
+  });
+
+  // Budget routes
+  app.get('/api/budget/:level', isAuthenticated, async (req, res) => {
+    try {
+      const level = req.params.level;
+      const categories = await storage.getBudgetCategories(level);
+      res.json(categories);
+    } catch (error) {
+      console.error("Error fetching budget:", error);
+      res.status(500).json({ message: "Failed to fetch budget" });
+    }
+  });
+
+  // Audit routes
+  app.get('/api/audit-logs', isAuthenticated, async (req, res) => {
+    try {
+      const { rtpId } = req.query;
+      const logs = await storage.getAuditLogs(rtpId as string);
+      res.json(logs);
+    } catch (error) {
+      console.error("Error fetching audit logs:", error);
+      res.status(500).json({ message: "Failed to fetch audit logs" });
+    }
+  });
+
+  const httpServer = createServer(app);
+  return httpServer;
+}
+
+// Helper function to get workflow steps based on RTP type and level
+function getWorkflowSteps(type: string, level: string) {
+  if (level === 'local') {
+    // CMC Brussels workflow
+    return [
+      { name: "Secretary Validation", role: "secretary" },
+      { name: "Budget Confirmation", role: "finance" },
+      { name: "Audit Review", role: "auditor" },
+      { name: "Final Approval", role: "resident_pastor" },
+      { name: "Payment Preparation", role: "treasurer" },
+      { name: "Payment Execution", role: "treasurer" },
+    ];
+  } else {
+    // BOT Belgium workflow
+    const steps = [
+      { name: "BOT Secretary Review", role: "bot_secretary" },
+      { name: "Assistant Pastor Validation", role: "assistant_pastor" },
+      { name: "National Committee Budget", role: "national_committee" },
+      { name: "Audit Review", role: "national_auditor" },
+    ];
+    
+    if (type === 'capex') {
+      steps.push({ name: "BOT Chair + NP/MIS Approval", role: "bot_chair" });
+    } else {
+      steps.push({ name: "BOT Chair Approval", role: "bot_chair" });
+    }
+    
+    steps.push(
+      { name: "Payment Preparation", role: "national_treasurer" },
+      { name: "Payment Execution", role: "national_treasurer" }
+    );
+    
+    return steps;
+  }
+}

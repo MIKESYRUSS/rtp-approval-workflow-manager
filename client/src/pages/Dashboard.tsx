@@ -1,0 +1,312 @@
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { LanguageSelector } from "@/components/LanguageSelector";
+import { useI18n } from "@/hooks/useI18n";
+import { useAuth } from "@/hooks/useAuth";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Building, Flag, Bell, Eye, TrendingUp, DollarSign } from "lucide-react";
+import { Link } from "wouter";
+import winnersChapelLogo from "@assets/Winners-Chapel-Logo-scaled_1754092407056.webp";
+
+export default function Dashboard() {
+  const { t } = useI18n();
+  const { user } = useAuth();
+  const [selectedLevel, setSelectedLevel] = useState<string>("local");
+  const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [typeFilter, setTypeFilter] = useState<string>("all");
+
+  const { data: rtps = [], isLoading } = useQuery({
+    queryKey: ["/api/rtps", { level: selectedLevel, status: statusFilter !== "all" ? statusFilter : undefined }],
+  });
+
+  const { data: budgetData } = useQuery({
+    queryKey: ["/api/budget", selectedLevel],
+  });
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case "completed": return "bg-green-100 text-green-800";
+      case "initiated": return "bg-blue-100 text-blue-800";
+      case "secretary_validation": return "bg-yellow-100 text-yellow-800";
+      case "budget_confirmation": return "bg-orange-100 text-orange-800";
+      case "final_approval": return "bg-purple-100 text-purple-800";
+      case "rejected": return "bg-red-100 text-red-800";
+      default: return "bg-gray-100 text-gray-800";
+    }
+  };
+
+  const getTypeColor = (type: string) => {
+    return type === "rof" 
+      ? "bg-blue-500 text-white" 
+      : "bg-red-500 text-white";
+  };
+
+  const formatAmount = (amount: string) => {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'EUR'
+    }).format(parseFloat(amount));
+  };
+
+  const pendingRtps = rtps ? rtps.filter((rtp: any) => 
+    !["completed", "rejected"].includes(rtp.status)
+  ) : [];
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
+          <p className="mt-4 text-gray-600">{t("common.loading")}</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <LanguageSelector />
+      
+      {/* Header */}
+      <header className="bg-white shadow-sm border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16 md:h-20">
+            <div className="flex items-center space-x-4">
+              <div className="flex items-center space-x-3">
+                <img 
+                  src={winnersChapelLogo} 
+                  alt="Winners Chapel" 
+                  className="w-10 h-10 md:w-12 md:h-12 object-contain rounded-lg"
+                />
+                <div>
+                  <h1 className="text-lg md:text-xl font-bold text-gray-900">RTP Approval Workflow Manager</h1>
+                  <p className="text-xs md:text-sm text-gray-500">{t("header.subtitle")}</p>
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center space-x-4">
+              <Button variant="ghost" size="sm" className="relative">
+                <Bell className="h-5 w-5" />
+                {pendingRtps.length > 0 && (
+                  <Badge 
+                    variant="destructive" 
+                    className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-xs"
+                  >
+                    {pendingRtps.length}
+                  </Badge>
+                )}
+              </Button>
+              <div className="flex items-center space-x-2">
+                <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                  <span className="text-white text-sm font-medium">
+                    {(user as any)?.firstName?.[0] || (user as any)?.fullName?.[0] || "U"}
+                  </span>
+                </div>
+                <span className="hidden md:block text-sm font-medium text-gray-900">
+                  {(user as any)?.fullName || `${(user as any)?.firstName || ''} ${(user as any)?.lastName || ''}`.trim() || 'User'}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Navigation Tabs */}
+      <div className="bg-white border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex space-x-2 md:space-x-8 overflow-x-auto">
+            <div className="py-4 px-2 border-b-2 border-primary text-primary font-medium text-xs md:text-sm whitespace-nowrap">
+              <TrendingUp className="inline mr-1 md:mr-2 h-3 w-3 md:h-4 md:w-4" />
+              {t("nav.dashboard")}
+            </div>
+            <Link href="/new-rtp">
+              <Button variant="ghost" className="py-4 px-2 font-medium text-xs md:text-sm whitespace-nowrap">
+                {t("nav.new_rtp")}
+              </Button>
+            </Link>
+            <Link href="/budget">
+              <Button variant="ghost" className="py-4 px-2 font-medium text-xs md:text-sm whitespace-nowrap">
+                {t("nav.budget")}
+              </Button>
+            </Link>
+            <Link href="/audit">
+              <Button variant="ghost" className="py-4 px-2 font-medium text-xs md:text-sm whitespace-nowrap">
+                {t("nav.audit")}
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 mobile-content">
+        {/* Compliance Notice */}
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+          <div className="flex items-start space-x-3">
+            <Flag className="text-blue-600 mt-1 h-5 w-5" />
+            <div>
+              <h3 className="font-medium text-blue-900">{t("compliance.title")}</h3>
+              <p className="text-sm text-blue-800 mt-1">{t("compliance.message")}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Level Selection */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <Card 
+            className={`cursor-pointer transition-all hover:shadow-lg ${
+              selectedLevel === "local" ? "ring-2 ring-primary" : ""
+            }`}
+            onClick={() => setSelectedLevel("local")}
+          >
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
+                  <Building className="text-white text-xl" />
+                </div>
+                <Badge variant="secondary">LOCAL</Badge>
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                {t("level.local.title")}
+              </h3>
+              <p className="text-gray-600 mb-4">{t("level.local.description")}</p>
+              <div className="flex justify-between text-sm">
+                <span className="text-gray-500">{t("level.pending")}</span>
+                <span className="font-semibold text-orange-500">
+                  {rtps ? rtps.filter((rtp: any) => 
+                    rtp.level === "local" && !["completed", "rejected"].includes(rtp.status)
+                  ).length : 0}
+                </span>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card 
+            className={`cursor-pointer transition-all hover:shadow-lg ${
+              selectedLevel === "national" ? "ring-2 ring-primary" : ""
+            }`}
+            onClick={() => setSelectedLevel("national")}
+          >
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div className="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center">
+                  <Flag className="text-white text-xl" />
+                </div>
+                <Badge className="bg-blue-100 text-blue-800">NATIONAL</Badge>
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                {t("level.national.title")}
+              </h3>
+              <p className="text-gray-600 mb-4">{t("level.national.description")}</p>
+              <div className="flex justify-between text-sm">
+                <span className="text-gray-500">{t("level.pending")}</span>
+                <span className="font-semibold text-orange-500">
+                  {rtps ? rtps.filter((rtp: any) => 
+                    rtp.level === "national" && !["completed", "rejected"].includes(rtp.status)
+                  ).length : 0}
+                </span>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Recent RTPs */}
+        <Card>
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <CardTitle>{t("dashboard.recent_rtps")}</CardTitle>
+              <div className="flex space-x-2">
+                <Select value={typeFilter} onValueChange={setTypeFilter}>
+                  <SelectTrigger className="w-32">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">{t("filter.all_types")}</SelectItem>
+                    <SelectItem value="rof">ROF</SelectItem>
+                    <SelectItem value="capex">CAPEX</SelectItem>
+                  </SelectContent>
+                </Select>
+                <Select value={statusFilter} onValueChange={setStatusFilter}>
+                  <SelectTrigger className="w-32">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">{t("filter.all_status")}</SelectItem>
+                    <SelectItem value="initiated">Initiated</SelectItem>
+                    <SelectItem value="secretary_validation">Validation</SelectItem>
+                    <SelectItem value="budget_confirmation">Budget</SelectItem>
+                    <SelectItem value="final_approval">Approval</SelectItem>
+                    <SelectItem value="completed">Completed</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent>
+            {!rtps || rtps.length === 0 ? (
+              <div className="text-center py-12">
+                <DollarSign className="mx-auto h-12 w-12 text-gray-400 mb-4" />
+                <h3 className="text-lg font-medium text-gray-900 mb-2">No RTPs found</h3>
+                <p className="text-gray-600 mb-4">Get started by creating your first RTP request.</p>
+                <Link href="/new-rtp">
+                  <Button>{t("nav.new_rtp")}</Button>
+                </Link>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {rtps
+                  .filter((rtp: any) => 
+                    rtp.level === selectedLevel &&
+                    (typeFilter === "all" || rtp.type === typeFilter)
+                  )
+                  .map((rtp: any) => (
+                    <div key={rtp.id} className="border border-gray-200 rounded-lg p-4 hover:bg-gray-50">
+                      <div className="flex flex-col md:flex-row md:items-center justify-between">
+                        <div className="flex-1">
+                          <div className="flex flex-wrap items-center gap-2 md:space-x-3 mb-2">
+                            <Badge className={getTypeColor(rtp.type)}>
+                              {rtp.type?.toUpperCase() || 'N/A'}
+                            </Badge>
+                            <span className="text-sm font-medium text-gray-900">
+                              {rtp.rtpNumber || 'N/A'}
+                            </span>
+                            <span className="text-sm text-gray-500">
+                              {rtp.createdAt ? new Date(rtp.createdAt).toLocaleDateString() : 'N/A'}
+                            </span>
+                          </div>
+                          <h4 className="font-medium text-gray-900 mb-1">
+                            {rtp.description || 'No description'}
+                          </h4>
+                          <p className="text-sm text-gray-600 mb-2">
+                            {rtp.justification || 'No justification provided'}
+                          </p>
+                          <div className="flex flex-wrap items-center gap-2 md:space-x-4 text-sm">
+                            <span className="text-gray-500">
+                              Amount: <strong>{rtp.amount ? formatAmount(rtp.amount) : 'N/A'}</strong>
+                            </span>
+                          </div>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <Badge className={getStatusColor(rtp.status)}>
+                            {rtp.status.replace('_', ' ')}
+                          </Badge>
+                          <Link href={`/rtp/${rtp.id}`}>
+                            <Button variant="ghost" size="sm">
+                              <Eye className="h-4 w-4" />
+                            </Button>
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  ))
+                }
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
