@@ -22,6 +22,8 @@ export default function Dashboard() {
     queryKey: ["/api/rtps", { level: selectedLevel, status: statusFilter !== "all" ? statusFilter : undefined, my: (user as any)?.userRole !== 'admin' ? 'true' : undefined }],
   });
 
+  const rtpsArray = Array.isArray(rtps) ? rtps : [];
+
   const { data: budgetData } = useQuery({
     queryKey: ["/api/budget", selectedLevel],
   });
@@ -51,9 +53,9 @@ export default function Dashboard() {
     }).format(parseFloat(amount));
   };
 
-  const pendingRtps = rtps ? rtps.filter((rtp: any) => 
+  const pendingRtps = rtpsArray.filter((rtp: any) => 
     !["completed", "rejected"].includes(rtp.status)
-  ) : [];
+  );
 
   if (isLoading) {
     return (
@@ -253,7 +255,7 @@ export default function Dashboard() {
             </div>
           </CardHeader>
           <CardContent>
-            {!rtps || rtps.length === 0 ? (
+            {rtpsArray.length === 0 ? (
               <div className="text-center py-6">
                 <DollarSign className="mx-auto h-12 w-12 text-gray-400 mb-4" />
                 <h3 className="text-lg font-medium text-gray-900 mb-2">No RTPs found</h3>
@@ -264,7 +266,7 @@ export default function Dashboard() {
               </div>
             ) : (
               <div className="space-y-2">
-                {rtps
+                {rtpsArray
                   .filter((rtp: any) => 
                     rtp.level === selectedLevel &&
                     (typeFilter === "all" || rtp.type === typeFilter)
