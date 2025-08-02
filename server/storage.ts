@@ -24,6 +24,8 @@ export interface IStorage {
   // User operations (required for Replit Auth)
   getUser(id: string): Promise<User | undefined>;
   upsertUser(user: UpsertUser): Promise<User>;
+  getAllUsers(): Promise<User[]>;
+  updateUserRole(userId: string, role: string): Promise<void>;
   
   // RTP operations
   createRtp(rtp: InsertRtp): Promise<Rtp>;
@@ -71,6 +73,17 @@ export class DatabaseStorage implements IStorage {
     return user;
   }
 
+  async getAllUsers(): Promise<User[]> {
+    return await db.select().from(users).orderBy(asc(users.createdAt));
+  }
+
+  async updateUserRole(userId: string, role: string): Promise<void> {
+    await db
+      .update(users)
+      .set({ userRole: role as 'user' | 'admin', updatedAt: new Date() })
+      .where(eq(users.id, userId));
+  }
+
   // RTP operations
   async createRtp(rtpData: InsertRtp): Promise<Rtp> {
     // Generate RTP number
@@ -100,7 +113,7 @@ export class DatabaseStorage implements IStorage {
     let query = db.select().from(rtps);
     
     const conditions = [];
-    if (filters?.level) conditions.push(eq(rtps.level, filters.level as any));
+    if (filters?.level) conditions.push(eq(rtps.level, filters.level as "local" | "national"));
     if (filters?.status) conditions.push(eq(rtps.status, filters.status as any));
     if (filters?.initiatorId) conditions.push(eq(rtps.initiatorId, filters.initiatorId));
     
@@ -108,7 +121,7 @@ export class DatabaseStorage implements IStorage {
       query = query.where(and(...conditions));
     }
     
-    return await query.orderBy(desc(rtps.createdAt)) as Rtp[];
+    return await query.orderBy(desc(rtps.createdAt));
   }
 
   async updateRtpStatus(id: string, status: string, assignedToId?: string): Promise<void> {
@@ -163,7 +176,7 @@ export class DatabaseStorage implements IStorage {
     return await db
       .select()
       .from(budgetCategories)
-      .where(eq(budgetCategories.level, level as any));
+      .where(eq(budgetCategories.level, level as "local" | "national"));
   }
 
   async updateBudgetAllocation(categoryId: string, amount: number): Promise<void> {
@@ -192,7 +205,7 @@ export class DatabaseStorage implements IStorage {
       query = query.where(eq(auditLogs.rtpId, rtpId));
     }
     
-    return await query.orderBy(desc(auditLogs.createdAt)) as AuditLog[];
+    return await query.orderBy(desc(auditLogs.createdAt));
   }
 }
 

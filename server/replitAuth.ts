@@ -54,15 +54,48 @@ function updateUserSession(
   user.expires_at = user.claims?.exp;
 }
 
+// Admin email addresses that get automatic admin access
+const ADMIN_EMAILS = [
+  "BelgiumBOT.Treasurer@winners-chapel.org.uk",
+  "Brussels.finance@winners-chapel.org.uk", 
+  "Brussels.CMCSecretary@winners-chapel.org.uk",
+  "Brussels.Admin@winners-chapel.org.uk"
+];
+
+function determineUserRole(email: string | null): "admin" | "user" {
+  if (!email) return "user";
+  return ADMIN_EMAILS.includes(email.toLowerCase()) ? "admin" : "user";
+}
+
+function determineOrganizationInfo(email: string | null) {
+  if (!email) return { level: "local", organization: "Unknown" };
+  
+  const emailLower = email.toLowerCase();
+  if (emailLower.includes("belgiumbot") || emailLower.includes("bot")) {
+    return { level: "national", organization: "BOT Belgium" };
+  } else if (emailLower.includes("brussels")) {
+    return { level: "local", organization: "CMC Brussels" };
+  }
+  return { level: "local", organization: "Local Church" };
+}
+
 async function upsertUser(
   claims: any,
 ) {
+  const email = claims["email"];
+  const userRole = determineUserRole(email);
+  const orgInfo = determineOrganizationInfo(email);
+  
   await storage.upsertUser({
     id: claims["sub"],
-    email: claims["email"],
+    email: email,
     firstName: claims["first_name"],
     lastName: claims["last_name"],
     profileImageUrl: claims["profile_image_url"],
+    userRole: userRole,
+    fullName: `${claims["first_name"] || ""} ${claims["last_name"] || ""}`.trim() || "User",
+    level: orgInfo.level,
+    organization: orgInfo.organization,
   });
 }
 
@@ -153,5 +186,31 @@ export const isAuthenticated: RequestHandler = async (req, res, next) => {
   } catch (error) {
     res.status(401).json({ message: "Unauthorized" });
     return;
+  }
+};
+
+// Admin role middleware
+export const requireAdmin: RequestHandler = async (req, res, next) => {
+  const user = req.user as any;
+  
+  if (!req.isAuthenticated() || !user.expires_at) {
+    return res.status(401).json({ message: "Unauthorized" });
+  }
+
+  try {
+    const userId = user.claims.sub;
+    const dbUser = await storage.getUser(userId);
+    
+    if (!dbUser || dbUser.userRole !== 'admin') {
+      return res.status(403).json({ 
+        message: "Access denied. Admin privileges required.",
+        userRole: dbUser?.userRole || 'unknown'
+      });
+    }
+    
+    next();
+  } catch (error) {
+    console.error("Admin check error:", error);
+    res.status(500).json({ message: "Internal server error" });
   }
 };

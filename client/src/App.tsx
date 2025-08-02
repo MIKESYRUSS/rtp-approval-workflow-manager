@@ -15,6 +15,7 @@ import NewRTP from "@/pages/NewRTP";
 import RtpDetails from "@/pages/RTpDetails";
 import BudgetTracker from "@/pages/BudgetTracker";
 import AuditTrail from "@/pages/AuditTrail";
+import AdminPanel from "@/pages/AdminPanel";
 import NotFound from "@/pages/not-found";
 
 function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
@@ -67,6 +68,7 @@ function Router() {
           <Route path="/rtp/:id" component={() => <ProtectedRoute component={RtpDetails} />} />
           <Route path="/budget" component={() => <ProtectedRoute component={BudgetTracker} />} />
           <Route path="/audit" component={() => <ProtectedRoute component={AuditTrail} />} />
+          <Route path="/admin" component={() => <ProtectedRoute component={AdminPanel} />} />
         </>
       )}
       {/* Fallback to 404 */}

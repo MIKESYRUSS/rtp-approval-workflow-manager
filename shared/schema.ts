@@ -24,6 +24,9 @@ export const sessions = pgTable(
   (table) => [index("IDX_session_expire").on(table.expire)],
 );
 
+// User access roles
+export const userRoleEnum = pgEnum("user_role", ["user", "admin"]);
+
 // User storage table (required for Replit Auth)
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
@@ -31,14 +34,16 @@ export const users = pgTable("users", {
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
   profileImageUrl: varchar("profile_image_url"),
+  // Access control
+  userRole: userRoleEnum("user_role").default("user").notNull(), // user or admin
   // Additional fields for RTP app
-  fullName: varchar("full_name").notNull(),
-  phoneNumber: varchar("phone_number").notNull(),
-  jobTitle: varchar("job_title").notNull(),
-  preferredLanguage: varchar("preferred_language", { enum: ["fr", "en"] }).default("fr").notNull(),
-  role: varchar("role").notNull(), // secretary, pastor, treasurer, etc.
-  level: varchar("level", { enum: ["local", "national"] }).notNull(),
-  organization: varchar("organization").notNull(), // CMC Brussels or BOT Belgium
+  fullName: varchar("full_name"),
+  phoneNumber: varchar("phone_number"),
+  jobTitle: varchar("job_title"),
+  preferredLanguage: varchar("preferred_language", { enum: ["fr", "en"] }).default("fr"),
+  role: varchar("role"), // secretary, pastor, treasurer, etc.
+  level: varchar("level", { enum: ["local", "national"] }),
+  organization: varchar("organization"), // CMC Brussels or BOT Belgium
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });

@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { setupAuth, isAuthenticated } from "./replitAuth";
+import { setupAuth, isAuthenticated, requireAdmin } from "./replitAuth";
 import { insertRtpSchema, insertAttachmentSchema, insertWorkflowStepSchema, updateWorkflowStepSchema } from "@shared/schema";
 import multer from "multer";
 import path from "path";
@@ -42,7 +42,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // RTP routes
+  // RTP routes - Standard users can create RTPs
   app.post('/api/rtps', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
@@ -88,10 +88,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = req.user.claims.sub;
       const { level, status, my } = req.query;
       
+      // Get user info to check role
+      const user = await storage.getUser(userId);
+      
       const filters: any = {};
       if (level) filters.level = level;
       if (status) filters.status = status;
-      if (my === 'true') filters.initiatorId = userId;
+      
+      // Standard users can only see their own RTPs unless they explicitly request all (admin only)
+      if (!user || user.userRole !== 'admin') {
+        filters.initiatorId = userId; // Standard users see only their RTPs
+      } else if (my === 'true') {
+        filters.initiatorId = userId; // Admin explicitly requesting their own RTPs
+      }
+      // If admin and my !== 'true', they see all RTPs (no initiatorId filter)
       
       const rtps = await storage.getRtps(filters);
       res.json(rtps);
@@ -204,6 +214,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin-only budget management
+  app.put('/api/budget/:categoryId/allocation', requireAdmin, async (req, res) => {
+    try {
+      const { categoryId } = req.params;
+      const { amount } = req.body;
+      
+      await storage.updateBudgetAllocation(categoryId, amount);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error updating budget allocation:", error);
+      res.status(500).json({ message: "Failed to update budget allocation" });
+    }
+  });
+
   // Audit routes
   app.get('/api/audit-logs', isAuthenticated, async (req, res) => {
     try {
@@ -213,6 +237,60 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching audit logs:", error);
       res.status(500).json({ message: "Failed to fetch audit logs" });
+    }
+  });
+
+  // Admin-only routes for management
+  app.get('/api/admin/users', requireAdmin, async (req, res) => {
+    try {
+      const users = await storage.getAllUsers();
+      res.json(users);
+    } catch (error) {
+      console.error("Error fetching users:", error);
+      res.status(500).json({ message: "Failed to fetch users" });
+    }
+  });
+
+  app.put('/api/admin/users/:userId/role', requireAdmin, async (req, res) => {
+    try {
+      const { userId } = req.params;
+      const { userRole } = req.body;
+      
+      if (!['user', 'admin'].includes(userRole)) {
+        return res.status(400).json({ message: "Invalid role. Must be 'user' or 'admin'" });
+      }
+      
+      await storage.updateUserRole(userId, userRole);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error updating user role:", error);
+      res.status(500).json({ message: "Failed to update user role" });
+    }
+  });
+
+  // Admin-only RTP status management
+  app.put('/api/admin/rtps/:id/status', requireAdmin, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { status, assignedToId } = req.body;
+      const userId = req.user.claims.sub;
+      
+      await storage.updateRtpStatus(id, status, assignedToId);
+      
+      // Log admin action
+      await storage.createAuditLog({
+        rtpId: id,
+        userId,
+        action: "ADMIN_STATUS_CHANGE",
+        details: `Admin changed RTP status to ${status}`,
+        ipAddress: req.ip,
+        userAgent: req.get('User-Agent'),
+      });
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error updating RTP status:", error);
+      res.status(500).json({ message: "Failed to update RTP status" });
     }
   });
 

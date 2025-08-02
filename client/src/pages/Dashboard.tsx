@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Building, Flag, Bell, Eye, TrendingUp, DollarSign } from "lucide-react";
+import { Building, Flag, Bell, Eye, TrendingUp, DollarSign, Shield } from "lucide-react";
 import { Link } from "wouter";
 import winnersChapelLogo from "@assets/Winners-Chapel-Logo-scaled_1754092407056.webp";
 
@@ -19,7 +19,7 @@ export default function Dashboard() {
   const [typeFilter, setTypeFilter] = useState<string>("all");
 
   const { data: rtps = [], isLoading } = useQuery({
-    queryKey: ["/api/rtps", { level: selectedLevel, status: statusFilter !== "all" ? statusFilter : undefined }],
+    queryKey: ["/api/rtps", { level: selectedLevel, status: statusFilter !== "all" ? statusFilter : undefined, my: (user as any)?.userRole !== 'admin' ? 'true' : undefined }],
   });
 
   const { data: budgetData } = useQuery({
@@ -137,6 +137,14 @@ export default function Dashboard() {
                 {t("nav.audit")}
               </Button>
             </Link>
+            {(user as any)?.userRole === 'admin' && (
+              <Link href="/admin">
+                <Button variant="ghost" className="py-4 px-2 font-medium text-xs md:text-sm whitespace-nowrap">
+                  <Shield className="inline mr-1 md:mr-2 h-3 w-3 md:h-4 md:w-4" />
+                  Admin Panel
+                </Button>
+              </Link>
+            )}
           </div>
         </div>
       </div>

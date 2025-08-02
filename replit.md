@@ -8,6 +8,16 @@ The RTP Approval Workflow Manager is a multilingual web application designed for
 
 Preferred communication style: Simple, everyday language.
 
+## Recent Changes (August 2025)
+
+### Role-Based Access Control Implementation
+- **Admin Role System**: Implemented two-tier access control (user/admin roles)
+- **Admin Panel**: Created comprehensive admin interface for user and RTP management
+- **Automatic Role Assignment**: Admin roles automatically assigned to approved email addresses
+- **Route Protection**: Added admin middleware for protecting sensitive endpoints
+- **Dashboard Integration**: Admin users see additional navigation options and all RTPs
+- **Database Updates**: Updated user schema to include userRole field with proper constraints
+
 ## System Architecture
 
 ### Frontend Architecture
@@ -28,7 +38,7 @@ Preferred communication style: Simple, everyday language.
 - **File Upload**: Multer middleware for handling multipart form data
 
 ### Database Schema
-- **Users Table**: Stores user profiles with role-based access (secretary, pastor, treasurer)
+- **Users Table**: Stores user profiles with userRole field ('user' | 'admin')
 - **RTPs Table**: Core entity for Request to Pay records with status tracking
 - **Workflow Steps**: Manages approval workflow with digital signatures
 - **Attachments**: File storage metadata with validation
@@ -38,9 +48,12 @@ Preferred communication style: Simple, everyday language.
 
 ### Authentication & Authorization
 - **OpenID Connect**: Integration with Replit's authentication system
-- **Role-Based Access**: Users assigned roles (secretary, pastor, treasurer) with level-specific permissions
+- **Role-Based Access Control**: Two-tier user system with 'user' and 'admin' roles
+  - Standard Users: Can only view and manage their own RTPs
+  - Admin Users: Can view all RTPs, manage users, and access admin panel
+- **Admin Email Whitelist**: Automatic admin role assignment for approved emails
 - **Session Security**: HTTP-only cookies with configurable TTL and secure flags
-- **Route Protection**: Middleware-based authentication checks on API endpoints
+- **Route Protection**: Middleware-based authentication and admin authorization checks
 
 ### Internationalization
 - **Multi-language Support**: French and English with client-side language switching
