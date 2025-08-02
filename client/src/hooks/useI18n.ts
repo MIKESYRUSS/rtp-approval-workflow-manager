@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { getTranslation, type Language } from "@/lib/i18n";
 
 export function useI18n() {
@@ -14,12 +14,12 @@ export function useI18n() {
   }, []);
 
   // Initialize language from localStorage
-  useState(() => {
+  useEffect(() => {
     const saved = localStorage.getItem("preferred-language") as Language;
     if (saved && (saved === "fr" || saved === "en")) {
       setLanguage(saved);
     }
-  });
+  }, []);
 
   return {
     language,

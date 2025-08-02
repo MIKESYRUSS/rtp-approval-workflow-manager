@@ -67,7 +67,7 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 pb-0">
       <LanguageSelector />
       
       {/* Header */}
@@ -149,9 +149,9 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 mobile-content">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 mobile-content">
         {/* Compliance Notice */}
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4">
           <div className="flex items-start space-x-3">
             <Flag className="text-blue-600 mt-1 h-5 w-5" />
             <div>
@@ -162,7 +162,7 @@ export default function Dashboard() {
         </div>
 
         {/* Level Selection */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
           <Card 
             className={`cursor-pointer transition-all hover:shadow-lg ${
               selectedLevel === "local" ? "ring-2 ring-primary" : ""
@@ -254,7 +254,7 @@ export default function Dashboard() {
           </CardHeader>
           <CardContent>
             {!rtps || rtps.length === 0 ? (
-              <div className="text-center py-12">
+              <div className="text-center py-6">
                 <DollarSign className="mx-auto h-12 w-12 text-gray-400 mb-4" />
                 <h3 className="text-lg font-medium text-gray-900 mb-2">No RTPs found</h3>
                 <p className="text-gray-600 mb-4">Get started by creating your first RTP request.</p>
@@ -263,14 +263,14 @@ export default function Dashboard() {
                 </Link>
               </div>
             ) : (
-              <div className="space-y-4">
+              <div className="space-y-2">
                 {rtps
                   .filter((rtp: any) => 
                     rtp.level === selectedLevel &&
                     (typeFilter === "all" || rtp.type === typeFilter)
                   )
                   .map((rtp: any) => (
-                    <div key={rtp.id} className="border border-gray-200 rounded-lg p-4 hover:bg-gray-50">
+                    <div key={rtp.id} className="border border-gray-200 rounded-lg p-3 hover:bg-gray-50">
                       <div className="flex flex-col md:flex-row md:items-center justify-between">
                         <div className="flex-1">
                           <div className="flex flex-wrap items-center gap-2 md:space-x-3 mb-2">
