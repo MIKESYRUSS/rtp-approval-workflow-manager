@@ -56,7 +56,7 @@ const rtpFormSchema = z.object({
   description: z.string().min(10, "Description must be at least 10 characters"),
   justification: z.string().min(20, "Justification must be at least 20 characters"),
   amount: z.string().min(1, "Amount is required"),
-  budgetCategory: z.string().min(1, "Budget category is required"),
+  unitBudgetCategory: z.string().min(1, "Unit budget category is required"),
   unitBeneficiary: z.string().min(1, "Unit beneficiary is required"),
 });
 
@@ -79,7 +79,7 @@ export default function NewRTP() {
       description: "",
       justification: "",
       amount: "",
-      budgetCategory: "",
+      unitBudgetCategory: "",
       unitBeneficiary: "",
     },
   });
@@ -308,57 +308,6 @@ export default function NewRTP() {
                   )}
                 />
 
-                {/* Amount and Budget Category */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <FormField
-                    control={form.control}
-                    name="amount"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{t("form.amount")}</FormLabel>
-                        <FormControl>
-                          <div className="relative">
-                            <span className="absolute left-3 top-2 text-gray-500">€</span>
-                            <Input
-                              {...field}
-                              type="number"
-                              step="0.01"
-                              placeholder="0.00"
-                              className="pl-8"
-                            />
-                          </div>
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="budgetCategory"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{t("form.budget_category")}</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
-                          <FormControl>
-                            <SelectTrigger>
-                              <SelectValue placeholder={t("form.select_category")} />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            <SelectItem value="operations">Operations</SelectItem>
-                            <SelectItem value="ministry">Ministry Programs</SelectItem>
-                            <SelectItem value="maintenance">Maintenance</SelectItem>
-                            <SelectItem value="equipment">Equipment</SelectItem>
-                            <SelectItem value="outreach">Outreach</SelectItem>
-                          </SelectContent>
-                        </Select>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-
                 {/* Unit Beneficiary */}
                 <FormField
                   control={form.control}
@@ -380,6 +329,49 @@ export default function NewRTP() {
                           ))}
                         </SelectContent>
                       </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* Unit Budget Category */}
+                <FormField
+                  control={form.control}
+                  name="unitBudgetCategory"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Unit Budget Category</FormLabel>
+                      <FormControl>
+                        <Input
+                          {...field}
+                          placeholder="Enter the specific budget line for this unit"
+                          className="w-full"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* Amount */}
+                <FormField
+                  control={form.control}
+                  name="amount"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t("form.amount")}</FormLabel>
+                      <FormControl>
+                        <div className="relative">
+                          <span className="absolute left-3 top-2 text-gray-500">€</span>
+                          <Input
+                            {...field}
+                            type="number"
+                            step="0.01"
+                            placeholder="0.00"
+                            className="pl-8"
+                          />
+                        </div>
+                      </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}

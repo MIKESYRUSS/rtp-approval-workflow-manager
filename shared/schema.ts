@@ -73,7 +73,7 @@ export const rtps = pgTable("rtps", {
   description: text("description").notNull(),
   justification: text("justification").notNull(),
   amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
-  budgetCategory: varchar("budget_category").notNull(),
+  unitBudgetCategory: varchar("unit_budget_category").notNull(),
   unitBeneficiary: varchar("unit_beneficiary").notNull(),
   status: rtpStatusEnum("status").default("draft").notNull(),
   currentStep: varchar("current_step"),
