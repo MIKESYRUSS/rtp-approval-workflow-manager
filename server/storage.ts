@@ -13,6 +13,7 @@ import {
   type Attachment,
   type InsertWorkflowStep,
   type UpdateWorkflowStep,
+  type UpdateWorkflowStepWithReject,
   type WorkflowStep,
   type BudgetCategory,
   type AuditLog,
@@ -39,7 +40,7 @@ export interface IStorage {
   
   // Workflow operations
   createWorkflowStep(step: InsertWorkflowStep): Promise<WorkflowStep>;
-  updateWorkflowStep(id: string, update: UpdateWorkflowStep): Promise<void>;
+  updateWorkflowStep(id: string, update: UpdateWorkflowStepWithReject): Promise<void>;
   getRtpWorkflowSteps(rtpId: string): Promise<WorkflowStep[]>;
   
   // Budget operations
@@ -159,7 +160,7 @@ export class DatabaseStorage implements IStorage {
     return step;
   }
 
-  async updateWorkflowStep(id: string, updateData: UpdateWorkflowStep): Promise<void> {
+  async updateWorkflowStep(id: string, updateData: UpdateWorkflowStepWithReject): Promise<void> {
     await db.update(workflowSteps).set(updateData).where(eq(workflowSteps.id, id));
   }
 

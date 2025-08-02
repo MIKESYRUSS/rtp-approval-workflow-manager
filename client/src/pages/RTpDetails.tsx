@@ -24,7 +24,9 @@ export default function RtpDetails() {
   const [, setLocation] = useLocation();
   const [signature, setSignature] = useState<string>("");
   const [comments, setComments] = useState<string>("");
+  const [rejectionReason, setRejectionReason] = useState<string>("");
   const [isProcessing, setIsProcessing] = useState(false);
+  const [showRejectForm, setShowRejectForm] = useState(false);
 
   const { data: rtp, isLoading } = useQuery<any>({
     queryKey: ["/api/rtps", id],
@@ -64,6 +66,53 @@ export default function RtpDetails() {
     },
   });
 
+  const handleReject = async () => {
+    if (!rejectionReason.trim()) {
+      toast({
+        title: t("common.error"),
+        description: t("workflow.rejection_required"),
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (!signature) {
+      toast({
+        title: t("common.error"),
+        description: "Digital signature is required",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsProcessing(true);
+
+    try {
+      const currentStep = rtp?.workflowSteps?.find((step: any) => step.status === "in_progress");
+      
+      if (currentStep) {
+        await updateWorkflowMutation.mutateAsync({
+          stepId: currentStep.id,
+          data: {
+            signature,
+            comments,
+            rejectionReason,
+            isRejected: true,
+            status: "completed"
+          }
+        });
+        
+        // Update RTP status to rejected
+        await apiRequest("PUT", `/api/rtps/${id}`, { status: "rejected" });
+      }
+    } catch (error) {
+      console.error("Error rejecting RTP:", error);
+    } finally {
+      setIsProcessing(false);
+      setShowRejectForm(false);
+    }
+  };
+
   const handleApprove = async () => {
     if (!signature) {
       toast({
@@ -92,34 +141,6 @@ export default function RtpDetails() {
         data: {
           status: "completed",
           signature,
-          comments,
-        },
-      });
-    } finally {
-      setIsProcessing(false);
-    }
-  };
-
-  const handleReject = async () => {
-    if (!comments.trim()) {
-      toast({
-        title: t("common.error"),
-        description: "Comments are required for rejection",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    const currentStep = rtp?.workflowSteps?.find((step: any) => step.status === "in_progress");
-    if (!currentStep) return;
-
-    setIsProcessing(true);
-
-    try {
-      await updateWorkflowMutation.mutateAsync({
-        stepId: currentStep.id,
-        data: {
-          status: "rejected",
           comments,
         },
       });
@@ -303,10 +324,67 @@ export default function RtpDetails() {
                 />
               </div>
 
+              {/* Rejection Form */}
+              {showRejectForm && (
+                <div className="bg-red-50 border border-red-200 rounded-lg p-4 space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-red-700 mb-2">
+                      {t("workflow.rejection_reason")} *
+                    </label>
+                    <Textarea
+                      value={rejectionReason}
+                      onChange={(e) => setRejectionReason(e.target.value)}
+                      placeholder={t("workflow.rejection_reason")}
+                      className="h-20 border-red-200 focus:border-red-300"
+                    />
+                  </div>
+                  
+                  <div className="flex space-x-3">
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        setShowRejectForm(false);
+                        setRejectionReason("");
+                      }}
+                      disabled={isProcessing}
+                      className="flex-1"
+                    >
+                      {t("common.cancel")}
+                    </Button>
+                    <Button
+                      variant="destructive"
+                      onClick={handleReject}
+                      disabled={isProcessing || !rejectionReason.trim() || !signature}
+                      className="flex-1"
+                    >
+                      {isProcessing ? (
+                        <>
+                          <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                          Rejecting...
+                        </>
+                      ) : (
+                        t("workflow.confirm_rejection")
+                      )}
+                    </Button>
+                  </div>
+                </div>
+              )}
+
               <div className="flex space-x-3">
+                {!showRejectForm && (
+                  <Button
+                    variant="destructive"
+                    onClick={() => setShowRejectForm(true)}
+                    disabled={isProcessing}
+                    className="flex-1"
+                  >
+                    {t("workflow.reject_rtp")}
+                  </Button>
+                )}
+                
                 <Button
                   onClick={handleApprove}
-                  disabled={isProcessing || !signature}
+                  disabled={isProcessing || !signature || showRejectForm}
                   className="flex-1"
                 >
                   {isProcessing ? (
@@ -320,14 +398,6 @@ export default function RtpDetails() {
                       Approve & Sign
                     </>
                   )}
-                </Button>
-                <Button
-                  variant="destructive"
-                  onClick={handleReject}
-                  disabled={isProcessing}
-                  className="flex-1"
-                >
-                  Reject
                 </Button>
               </div>
             </CardContent>

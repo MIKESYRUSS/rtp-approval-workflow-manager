@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated, requireAdmin } from "./replitAuth";
-import { insertRtpSchema, insertAttachmentSchema, insertWorkflowStepSchema, updateWorkflowStepSchema } from "@shared/schema";
+import { insertRtpSchema, insertAttachmentSchema, insertWorkflowStepSchema, updateWorkflowStepSchema, updateWorkflowStepWithRejectSchema } from "@shared/schema";
 import multer from "multer";
 import path from "path";
 import { nanoid } from "nanoid";
@@ -177,7 +177,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = req.user.claims.sub;
       const stepId = req.params.id;
-      const updateData = updateWorkflowStepSchema.parse(req.body);
+      const updateData = updateWorkflowStepWithRejectSchema.parse(req.body);
       
       if (updateData.status === 'completed') {
         updateData.completedById = userId;
@@ -186,11 +186,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       await storage.updateWorkflowStep(stepId, updateData);
       
-      // Log audit trail
+      // Log audit trail based on action type
+      const action = updateData.isRejected ? "WORKFLOW_STEP_REJECTED" : "WORKFLOW_STEP_APPROVED";
+      const details = updateData.isRejected 
+        ? `Rejected workflow step: ${updateData.rejectionReason}`
+        : `Approved workflow step: ${updateData.status}`;
+      
       await storage.createAuditLog({
         userId,
-        action: "WORKFLOW_STEP_UPDATED",
-        details: `Updated workflow step: ${updateData.status}`,
+        action,
+        details,
         ipAddress: req.ip,
         userAgent: req.get('User-Agent'),
       });

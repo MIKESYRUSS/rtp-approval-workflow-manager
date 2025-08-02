@@ -1,4 +1,4 @@
-import { CheckCircle, Clock, AlertCircle } from "lucide-react";
+import { CheckCircle, Clock, AlertCircle, XCircle, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface WorkflowStep {
@@ -8,6 +8,9 @@ interface WorkflowStep {
   status: "pending" | "in_progress" | "completed" | "skipped";
   completedAt?: string;
   assignedToRole?: string;
+  isRejected?: boolean;
+  rejectionReason?: string;
+  completedBy?: { firstName?: string; lastName?: string; fullName?: string; };
 }
 
 interface WorkflowProgressProps {
@@ -20,8 +23,12 @@ export function WorkflowProgress({ steps, className }: WorkflowProgressProps) {
     parseInt(a.stepOrder) - parseInt(b.stepOrder)
   );
 
-  const getStepIcon = (status: string) => {
-    switch (status) {
+  const getStepIcon = (step: WorkflowStep) => {
+    if (step.isRejected) {
+      return <XCircle className="w-5 h-5" />;
+    }
+    
+    switch (step.status) {
       case "completed":
         return <CheckCircle className="w-5 h-5" />;
       case "in_progress":
@@ -33,8 +40,12 @@ export function WorkflowProgress({ steps, className }: WorkflowProgressProps) {
     }
   };
 
-  const getStepColor = (status: string) => {
-    switch (status) {
+  const getStepColor = (step: WorkflowStep) => {
+    if (step.isRejected) {
+      return "bg-red-500 text-white";
+    }
+    
+    switch (step.status) {
       case "completed":
         return "bg-green-500 text-white";
       case "in_progress":
@@ -61,19 +72,32 @@ export function WorkflowProgress({ steps, className }: WorkflowProgressProps) {
             <div className="flex flex-col items-center">
               <div className={cn(
                 "w-12 h-12 rounded-full flex items-center justify-center mb-2 transition-colors",
-                getStepColor(step.status)
+                getStepColor(step)
               )}>
-                {getStepIcon(step.status)}
+                {getStepIcon(step)}
               </div>
               <span className="text-xs text-gray-600 text-center w-20 mb-1">
                 {step.stepName}
               </span>
               <span className="text-xs text-gray-500">
-                {step.completedAt 
+                {step.isRejected ? "Rejected" :
+                 step.completedAt 
                   ? new Date(step.completedAt).toLocaleDateString()
                   : step.status === "pending" ? "Pending" : "In Progress"
                 }
               </span>
+              {step.isRejected && step.rejectionReason && (
+                <div className="mt-1 p-2 bg-red-50 border border-red-200 rounded text-xs text-red-700 max-w-xs">
+                  <div className="font-medium">Rejection Reason:</div>
+                  <div className="mt-1">{step.rejectionReason}</div>
+                  {step.completedBy && (
+                    <div className="mt-1 text-red-600">
+                      <User className="w-3 h-3 inline mr-1" />
+                      {step.completedBy.fullName || `${step.completedBy.firstName} ${step.completedBy.lastName}`.trim()}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
             
             {index < sortedSteps.length - 1 && (

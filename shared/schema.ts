@@ -109,6 +109,8 @@ export const workflowSteps = pgTable("workflow_steps", {
   completedAt: timestamp("completed_at"),
   signature: text("signature"), // Base64 encoded signature
   comments: text("comments"),
+  rejectionReason: text("rejection_reason"), // Reason for rejection
+  isRejected: boolean("is_rejected").default(false),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -231,6 +233,11 @@ export const updateWorkflowStepSchema = createInsertSchema(workflowSteps).partia
   createdAt: true,
 });
 
+export const updateWorkflowStepWithRejectSchema = updateWorkflowStepSchema.extend({
+  rejectionReason: z.string().optional(),
+  isRejected: z.boolean().optional(),
+});
+
 // Types
 export type UpsertUser = z.infer<typeof upsertUserSchema>;
 export type User = typeof users.$inferSelect;
@@ -240,6 +247,7 @@ export type InsertAttachment = z.infer<typeof insertAttachmentSchema>;
 export type Attachment = typeof attachments.$inferSelect;
 export type InsertWorkflowStep = z.infer<typeof insertWorkflowStepSchema>;
 export type UpdateWorkflowStep = z.infer<typeof updateWorkflowStepSchema>;
+export type UpdateWorkflowStepWithReject = z.infer<typeof updateWorkflowStepWithRejectSchema>;
 export type WorkflowStep = typeof workflowSteps.$inferSelect;
 export type BudgetCategory = typeof budgetCategories.$inferSelect;
 export type AuditLog = typeof auditLogs.$inferSelect;

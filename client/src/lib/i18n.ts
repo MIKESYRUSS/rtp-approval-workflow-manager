@@ -73,6 +73,17 @@ export const translations = {
     // Workflow
     "workflow.progress": "Progression du Workflow",
     "workflow.action_required": "Action Requise",
+    "workflow.reject_rtp": "Refuser RTP",
+    "workflow.rejection_reason": "Motif de Refus",
+    "workflow.rejection_required": "Le motif de refus est requis",
+    "workflow.confirm_rejection": "Confirmer le Refus",
+    "workflow.rejected_by": "Refusé par",
+    "workflow.rejected_on": "Refusé le",
+    "workflow.step_completed": "Étape Terminée",
+    "workflow.pending": "En Attente",
+    "workflow.in_progress": "En Cours",
+    "workflow.completed": "Terminé",
+    "workflow.skipped": "Ignoré",
     
     // Common
     "common.loading": "Chargement...",
@@ -154,6 +165,17 @@ export const translations = {
     // Workflow
     "workflow.progress": "Workflow Progress",
     "workflow.action_required": "Action Required",
+    "workflow.reject_rtp": "Reject RTP",
+    "workflow.rejection_reason": "Rejection Reason",
+    "workflow.rejection_required": "Rejection reason is required",
+    "workflow.confirm_rejection": "Confirm Rejection",
+    "workflow.rejected_by": "Rejected by",
+    "workflow.rejected_on": "Rejected on",
+    "workflow.step_completed": "Step Completed",
+    "workflow.pending": "Pending",
+    "workflow.in_progress": "In Progress",
+    "workflow.completed": "Completed",
+    "workflow.skipped": "Skipped",
     
     // Common
     "common.loading": "Loading...",
