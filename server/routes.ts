@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated, requireAdmin } from "./replitAuth";
 import { insertRtpSchema, insertAttachmentSchema, insertWorkflowStepSchema, updateWorkflowStepSchema, updateWorkflowStepWithRejectSchema } from "@shared/schema";
+import { BUDGET_CATEGORIES, BUDGET_SUMMARY, getBudgetByCategory, getBudgetByUnit } from "./budgetData";
 import multer from "multer";
 import path from "path";
 import { nanoid } from "nanoid";
@@ -207,15 +208,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Budget routes
-  app.get('/api/budget/:level', isAuthenticated, async (req, res) => {
+  // Budget routes - Real 2025 Brussels ROF data
+  app.get('/api/budget/categories', isAuthenticated, async (req, res) => {
     try {
-      const level = req.params.level;
-      const categories = await storage.getBudgetCategories(level);
+      res.json(BUDGET_CATEGORIES);
+    } catch (error) {
+      console.error("Error fetching budget categories:", error);
+      res.status(500).json({ message: "Failed to fetch budget categories" });
+    }
+  });
+
+  app.get('/api/budget/summary', isAuthenticated, async (req, res) => {
+    try {
+      res.json(BUDGET_SUMMARY);
+    } catch (error) {
+      console.error("Error fetching budget summary:", error);
+      res.status(500).json({ message: "Failed to fetch budget summary" });
+    }
+  });
+
+  app.get('/api/budget/category/:id', isAuthenticated, async (req, res) => {
+    try {
+      const category = getBudgetByCategory(req.params.id);
+      if (!category) {
+        return res.status(404).json({ message: "Budget category not found" });
+      }
+      res.json(category);
+    } catch (error) {
+      console.error("Error fetching budget category:", error);
+      res.status(500).json({ message: "Failed to fetch budget category" });
+    }
+  });
+
+  app.get('/api/budget/unit/:unit', isAuthenticated, async (req, res) => {
+    try {
+      const categories = getBudgetByUnit(req.params.unit);
       res.json(categories);
     } catch (error) {
-      console.error("Error fetching budget:", error);
-      res.status(500).json({ message: "Failed to fetch budget" });
+      console.error("Error fetching budget by unit:", error);
+      res.status(500).json({ message: "Failed to fetch budget by unit" });
     }
   });
 

@@ -10,6 +10,14 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes (August 2025)
 
+### Real Budget Data Integration (Latest)
+- **2025 Brussels ROF Budget**: Integrated authentic Excel budget data from Winners Chapel Belgium
+- **Real Budget Categories**: 8+ actual church units with real allocations (Church Office: €36,105.84, Children's Church: €3,000, etc.)
+- **Budget Tracking System**: Complete budget tracker with real data from 38 budget tabs
+- **Enhanced Budget API**: New endpoints serving real budget data with categories, summaries, and detailed items
+- **Python Integration**: Added pandas and openpyxl for Excel file processing
+- **Comprehensive Budget View**: Overview and detailed budget tracking with real justifications and BMC approvals
+
 ### Role-Based Access Control Implementation
 - **Admin Role System**: Implemented two-tier access control (user/admin roles)
 - **Admin Panel**: Created comprehensive admin interface for user and RTP management
