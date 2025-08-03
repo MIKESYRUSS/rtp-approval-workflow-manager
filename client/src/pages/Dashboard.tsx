@@ -185,9 +185,9 @@ export default function Dashboard() {
               <div className="flex justify-between text-sm">
                 <span className="text-gray-500">{t("level.pending")}</span>
                 <span className="font-semibold text-orange-500">
-                  {rtps ? rtps.filter((rtp: any) => 
+                  {rtpsArray.filter((rtp: any) => 
                     rtp.level === "local" && !["completed", "rejected"].includes(rtp.status)
-                  ).length : 0}
+                  ).length}
                 </span>
               </div>
             </CardContent>
@@ -213,9 +213,9 @@ export default function Dashboard() {
               <div className="flex justify-between text-sm">
                 <span className="text-gray-500">{t("level.pending")}</span>
                 <span className="font-semibold text-orange-500">
-                  {rtps ? rtps.filter((rtp: any) => 
+                  {rtpsArray.filter((rtp: any) => 
                     rtp.level === "national" && !["completed", "rejected"].includes(rtp.status)
-                  ).length : 0}
+                  ).length}
                 </span>
               </div>
             </CardContent>
