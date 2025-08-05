@@ -1,0 +1,204 @@
+{
+  "level": "national",
+  "organization": "BOT Belgium",
+  "year": 2025,
+  "currency": "EUR",
+  "categories": [
+    {
+      "id": "national_2025_national_rof_budget",
+      "name": "National - 2025 National ROF Budget",
+      "level": "national",
+      "totalBudget": 300570.2,
+      "allocated": 0,
+      "remaining": 300570.2,
+      "items": [
+        {
+          "description": "Rent specified in the contract + city taxes                                                                        Brussels= 8000                                                                                                        Liege Rent  for 2025= 1500 eur                                                                                     Antwerp proposed Rent for 2025 =1000 eur",
+          "amount": 126000.0,
+          "approved": true,
+          "unit": "Rent specified in the contract + city taxes                                                                        Brussels= 8000                                                                                                        Liege Rent  for 2025= 1500 eur                                                                                     Antwerp proposed Rent for 2025 =1000 eur"
+        },
+        {
+          "description": "Mission to other stations in Belgium                                                                                                                                               Every two months, the BOT plans on visiting one of the other Belgian stations (for now Antwerpen & Liège). The goal is to make ourselves available to them for guidance and to ensure they are aware of our existence and duties. The funding  is for travel fees (there and back) and refreshments if necessary. proposed provision of 500 euros",
+          "amount": 2400.0,
+          "approved": true,
+          "unit": "Mission to other stations in Belgium                                                                                                                                               Every two months, the BOT plans on visiting one of the other Belgian stations (for now Antwerpen & Liège). The goal is to make ourselves available to them for guidance and to ensure they are aware of our existence and duties. The funding  is for travel fees (there and back) and refreshments if necessary. proposed provision of 500 euros"
+        },
+        {
+          "description": "Provision of 100*12=1200 euros/ mois for refreshment durig meeting",
+          "amount": 1200.0,
+          "approved": true,
+          "unit": "Provision of 100*12=1200 euros/ mois for refreshment durig meeting"
+        },
+        {
+          "description": "In order to equip the members of the Board with the aim of acquiring skills to help them perform their tasks more efficiently.",
+          "amount": 1000.0,
+          "approved": true,
+          "unit": "In order to equip the members of the Board with the aim of acquiring skills to help them perform their tasks more efficiently."
+        },
+        {
+          "description": "traveling within and outside belgium, hotel accomodations and feeding",
+          "amount": 3000.0,
+          "approved": true,
+          "unit": "traveling within and outside belgium, hotel accomodations and feeding"
+        },
+        {
+          "description": "concerning all stationeries investisment : provision of 360 euros",
+          "amount": 250.0,
+          "approved": true,
+          "unit": "concerning all stationeries investisment : provision of 360 euros"
+        },
+        {
+          "description": "Knowing that we are a church thta the incole is above 10 000 euros, the allowance is 250 euros/course/ Provision of 3000 euros made",
+          "amount": 3000.0,
+          "approved": true,
+          "unit": "Knowing that we are a church thta the incole is above 10 000 euros, the allowance is 250 euros/course/ Provision of 3000 euros made"
+        },
+        {
+          "description": "Provisions of 2000 euros",
+          "amount": 2000.0,
+          "approved": true,
+          "unit": "Provisions of 2000 euros"
+        },
+        {
+          "description": "Lead minister Liege 500*12 + Lead Minister Antwerp 500*12",
+          "amount": 12000.0,
+          "approved": true,
+          "unit": "Lead minister Liege 500*12 + Lead Minister Antwerp 500*12"
+        },
+        {
+          "description": "To Antwerp and liege 100 euros/weekend = 200*52=",
+          "amount": 10400.0,
+          "approved": true,
+          "unit": "To Antwerp and liege 100 euros/weekend = 200*52="
+        },
+        {
+          "description": "Provisions of 2000 euros",
+          "amount": 2000.0,
+          "approved": true,
+          "unit": "Provisions of 2000 euros"
+        },
+        {
+          "description": "knowing that we have 12 Bank Accounts and thta for 2024, the bank charges was 17,3 euros every month we have 17,3*12*12=2491,2,In addition, we must consider the costs incurred by the renewal of a bank card or other occasional expenses. 300 euros approximatively",
+          "amount": 2791.2,
+          "approved": true,
+          "unit": "knowing that we have 12 Bank Accounts and thta for 2024, the bank charges was 17,3 euros every month we have 17,3*12*12=2491,2,In addition, we must consider the costs incurred by the renewal of a bank card or other occasional expenses. 300 euros approximatively"
+        },
+        {
+          "description": "Full time pastors +Full Time FAO maximum of 6000",
+          "amount": 66000.0,
+          "approved": true,
+          "unit": "Full time pastors +Full Time FAO maximum of 6000"
+        },
+        {
+          "description": "Architect Consulting for all our station 5000 +Lawer 3500 +Accountant 3000",
+          "amount": 11500.0,
+          "approved": true,
+          "unit": "Architect Consulting for all our station 5000 +Lawer 3500 +Accountant 3000"
+        },
+        {
+          "description": "Acquisition + training",
+          "amount": 10000.0,
+          "approved": true,
+          "unit": "Acquisition + training"
+        },
+        {
+          "description": "whitin belgium 3 new station will be open in 2024 : Alost, Leuven and Mons",
+          "amount": 30000.0,
+          "approved": true,
+          "unit": "whitin belgium 3 new station will be open in 2024 : Alost, Leuven and Mons"
+        },
+        {
+          "description": "For All the Nation",
+          "amount": 10000.0,
+          "approved": true,
+          "unit": "For All the Nation"
+        },
+        {
+          "description": "Designed for the needs of creative lighting designers, Lightkey breaks free from the old thinking about DMX values and channels. Thru advanced fixture profiles it understands all your fixtures’ properties—like Color, Gobo, Shutter, Prism, Zoom—, and provides specially-designed, easy-to-use controls for each of them. The current state of your fixtures is always visible in the live preview. Simply concentrate on the perfect light show and let Lightkey translate it to the proper DMX values.https://sites.fastspring.com/lightkey/product/all",
+          "amount": 379.0,
+          "approved": true,
+          "unit": "Designed for the needs of creative lighting designers, Lightkey breaks free from the old thinking about DMX values and channels. Thru advanced fixture profiles it understands all your fixtures’ properties—like Color, Gobo, Shutter, Prism, Zoom—, and provides specially-designed, easy-to-use controls for each of them. The current state of your fixtures is always visible in the live preview. Simply concentrate on the perfect light show and let Lightkey translate it to the proper DMX values.https://sites.fastspring.com/lightkey/product/all"
+        },
+        {
+          "description": "It allows users to easily create and display high-quality multimedia presentations, including slideshows, videos, and audio tracks.https://renewedvision.com/propresenter/",
+          "amount": 400.0,
+          "approved": true,
+          "unit": "It allows users to easily create and display high-quality multimedia presentations, including slideshows, videos, and audio tracks.https://renewedvision.com/propresenter/"
+        },
+        {
+          "description": "ministry-focused, design studio dedicated to creating eye-catching, background graphics and videos that are specifically designed to look great in worship environments. https://www.churchmotiongraphics.com/#compare   /    on the main page you will see premium subscription",
+          "amount": 350.0,
+          "approved": true,
+          "unit": "ministry-focused, design studio dedicated to creating eye-catching, background graphics and videos that are specifically designed to look great in worship environments. https://www.churchmotiongraphics.com/#compare   /    on the main page you will see premium subscription"
+        },
+        {
+          "description": "It is the network of Christian churches recognized by the Federal Synod and the CACPE, and thus by the Belgian authorities, as a member of the Protestant community of churches to which we belong. we use to pay 8 euro per year for evry adult in the church,",
+          "amount": 2000.0,
+          "approved": true,
+          "unit": "It is the network of Christian churches recognized by the Federal Synod and the CACPE, and thus by the Belgian authorities, as a member of the Protestant community of churches to which we belong. we use to pay 8 euro per year for evry adult in the church,"
+        },
+        {
+          "description": "Monasbl.com is the go-to website for everything related to the administration and management of non-profit organizations (ASBL) in Belgium, with an overview of current laws and procedures for effective management.",
+          "amount": 300.0,
+          "approved": true,
+          "unit": "Monasbl.com is the go-to website for everything related to the administration and management of non-profit organizations (ASBL) in Belgium, with an overview of current laws and procedures for effective management."
+        },
+        {
+          "description": "LAPTOPS IN LEASING",
+          "amount": 3600.0,
+          "approved": true,
+          "unit": "LAPTOPS IN LEASING"
+        }
+      ],
+      "lastUpdated": "2025-01-01"
+    },
+    {
+      "id": "national_2025_bookshop_rof",
+      "name": "National - 2025 BOOKSHOP ROF",
+      "level": "national",
+      "totalBudget": 9660.0,
+      "allocated": 0,
+      "remaining": 9660.0,
+      "items": [
+        {
+          "description": "Bookshop - provision of 3000 for all the stations",
+          "amount": 3000.0,
+          "approved": true
+        },
+        {
+          "description": "Bookshop - (10*5)*12",
+          "amount": 600.0,
+          "approved": true
+        },
+        {
+          "description": "Bookshop - (10*5)*12",
+          "amount": 600.0,
+          "approved": true
+        },
+        {
+          "description": "Bookshop - provision 360",
+          "amount": 360.0,
+          "approved": true
+        },
+        {
+          "description": "Bookshop - 50 box to be sold each month / stations",
+          "amount": 3600.0,
+          "approved": true
+        },
+        {
+          "description": "Bookshop - 300 handkerchiefs trageted to be sold",
+          "amount": 1500.0,
+          "approved": true
+        }
+      ],
+      "lastUpdated": "2025-01-01"
+    }
+  ],
+  "summary": {
+    "totalBudget": 310230.2,
+    "totalAllocated": 0,
+    "totalRemaining": 310230.2,
+    "categoriesCount": 2
+  }
+}

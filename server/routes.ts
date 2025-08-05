@@ -8,6 +8,7 @@ import { BUDGET_CATEGORIES, BUDGET_SUMMARY, getBudgetByCategory, getBudgetByUnit
 import multer from "multer";
 import path from "path";
 import { nanoid } from "nanoid";
+import * as fs from 'fs';
 
 // Configure multer for file uploads
 const upload = multer({
@@ -218,13 +219,47 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Budget routes - Real 2025 Brussels ROF data
+  // Budget routes - Real 2025 Brussels ROF data and National data
   app.get('/api/budget/categories', isAuthenticated, async (req, res) => {
     try {
       res.json(BUDGET_CATEGORIES);
     } catch (error) {
       console.error("Error fetching budget categories:", error);
       res.status(500).json({ message: "Failed to fetch budget categories" });
+    }
+  });
+
+  // National budget routes
+  app.get('/api/budget/national', isAuthenticated, async (req, res) => {
+    try {
+      const nationalBudgetPath = path.join(__dirname, 'data', 'national_budget_2025.json');
+      const nationalBudgetData = JSON.parse(fs.readFileSync(nationalBudgetPath, 'utf8'));
+      res.json(nationalBudgetData);
+    } catch (error) {
+      console.error("Error fetching national budget:", error);
+      res.status(500).json({ message: "Failed to fetch national budget" });
+    }
+  });
+
+  app.get('/api/budget/national/categories', isAuthenticated, async (req, res) => {
+    try {
+      const nationalBudgetPath = path.join(__dirname, 'data', 'national_budget_2025.json');
+      const nationalBudgetData = JSON.parse(fs.readFileSync(nationalBudgetPath, 'utf8'));
+      res.json(nationalBudgetData.categories);
+    } catch (error) {
+      console.error("Error fetching national budget categories:", error);
+      res.status(500).json({ message: "Failed to fetch national budget categories" });
+    }
+  });
+
+  app.get('/api/budget/national/summary', isAuthenticated, async (req, res) => {
+    try {
+      const nationalBudgetPath = path.join(__dirname, 'data', 'national_budget_2025.json');
+      const nationalBudgetData = JSON.parse(fs.readFileSync(nationalBudgetPath, 'utf8'));
+      res.json(nationalBudgetData.summary);
+    } catch (error) {
+      console.error("Error fetching national budget summary:", error);
+      res.status(500).json({ message: "Failed to fetch national budget summary" });
     }
   });
 

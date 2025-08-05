@@ -52,21 +52,45 @@ interface BudgetSummary {
 export default function BudgetTracker() {
   const { t } = useI18n();
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedLevel, setSelectedLevel] = useState<'local' | 'national'>('local');
   
-  const { data: budgetCategories, isLoading: categoriesLoading } = useQuery<BudgetCategory[]>({
+  // Local budget queries
+  const { data: localBudgetCategories, isLoading: localCategoriesLoading } = useQuery<BudgetCategory[]>({
     queryKey: ["/api/budget/categories"],
+    enabled: selectedLevel === 'local',
   });
 
-  const { data: budgetSummary, isLoading: summaryLoading } = useQuery<BudgetSummary>({
+  const { data: localBudgetSummary, isLoading: localSummaryLoading } = useQuery<BudgetSummary>({
     queryKey: ["/api/budget/summary"],
+    enabled: selectedLevel === 'local',
+  });
+
+  // National budget queries
+  const { data: nationalBudgetData, isLoading: nationalDataLoading } = useQuery<any>({
+    queryKey: ["/api/budget/national"],
+    enabled: selectedLevel === 'national',
+  });
+
+  const { data: nationalBudgetCategories, isLoading: nationalCategoriesLoading } = useQuery<BudgetCategory[]>({
+    queryKey: ["/api/budget/national/categories"],
+    enabled: selectedLevel === 'national',
+  });
+
+  const { data: nationalBudgetSummary, isLoading: nationalSummaryLoading } = useQuery<BudgetSummary>({
+    queryKey: ["/api/budget/national/summary"],
+    enabled: selectedLevel === 'national',
   });
 
   const { data: categoryDetails } = useQuery<BudgetCategory>({
     queryKey: ["/api/budget/category", selectedCategory],
-    enabled: !!selectedCategory,
+    enabled: !!selectedCategory && selectedLevel === 'local',
   });
 
-  const isLoading = categoriesLoading || summaryLoading;
+  // Combine data based on selected level
+  const budgetCategories = selectedLevel === 'local' ? localBudgetCategories : nationalBudgetCategories;
+  const budgetSummary = selectedLevel === 'local' ? localBudgetSummary : nationalBudgetSummary;
+
+  const isLoading = (selectedLevel === 'local' ? (localCategoriesLoading || localSummaryLoading) : (nationalCategoriesLoading || nationalSummaryLoading || nationalDataLoading));
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('fr-BE', {
@@ -123,7 +147,10 @@ export default function BudgetTracker() {
                   Suivi budgétaire
                 </h1>
                 <p className="hidden sm:block text-sm text-gray-500 truncate">
-                  2025 Brussels ROF Budget - Winners Chapel Belgium
+                  {selectedLevel === 'local' 
+                    ? '2025 Brussels ROF Budget - Winners Chapel Belgium'
+                    : '2025 National ROF Budget - BOT Belgium'
+                  }
                 </p>
               </div>
             </div>
@@ -131,9 +158,35 @@ export default function BudgetTracker() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      {/* Level Selection Tabs */}
+      <div className="mobile-container px-3 sm:px-4 py-2">
+        <div className="flex space-x-1 bg-gray-100 rounded-lg p-1">
+          <button 
+            onClick={() => setSelectedLevel('local')}
+            className={`flex-1 py-2 px-3 rounded-md text-sm font-medium transition-colors ${
+              selectedLevel === 'local' 
+                ? 'bg-white text-primary shadow-sm' 
+                : 'text-gray-600 hover:text-gray-900'
+            }`}
+          >
+            Local (CMC Brussels)
+          </button>
+          <button 
+            onClick={() => setSelectedLevel('national')}
+            className={`flex-1 py-2 px-3 rounded-md text-sm font-medium transition-colors ${
+              selectedLevel === 'national' 
+                ? 'bg-white text-primary shadow-sm' 
+                : 'text-gray-600 hover:text-gray-900'
+            }`}
+          >
+            National (BOT Belgium)
+          </button>
+        </div>
+      </div>
+
+      <div className="mobile-container px-3 sm:px-4 py-4 sm:py-8">
         {/* Budget Summary Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div className="mobile-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6 sm:mb-8">
           <Card>
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
