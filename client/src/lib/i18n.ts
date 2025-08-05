@@ -56,8 +56,12 @@ export function I18nProvider({ children, defaultLanguage = 'fr' }: I18nProviderP
     const translations = translationCache[cacheKey];
     
     if (!translations) {
-      loadTranslation(language, namespace);
-      return key;
+      // Trigger async load but don't wait for it
+      loadTranslation(language, namespace).then(() => {
+        // Force a re-render when translations are loaded
+        setLanguage(prev => prev);
+      });
+      return key; // Fallback to key while loading
     }
 
     const keys = key.split('.');
@@ -65,6 +69,7 @@ export function I18nProvider({ children, defaultLanguage = 'fr' }: I18nProviderP
     
     for (const k of keys) {
       value = value?.[k];
+      if (value === undefined) break;
     }
     
     return typeof value === 'string' ? value : key;

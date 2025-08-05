@@ -1,21 +1,9 @@
 {
-  "compliance_shield": "Compliance and Security",
-  "digital_signatures": "Digital signatures required",
-  "audit_trail": "Complete audit trail",
-  "data_protection": "Data protection",
-  "secure_workflow": "Secure workflow",
-  "compliance_tooltip": "This system complies with security and compliance standards. All actions are recorded in the audit trail. Digital signatures are mandatory for each approval step.",
-  "security_tooltip": "Enhanced security with authentication, data encryption, and protection against unauthorized access.",
-  "gdpr_compliance": "GDPR Compliance",
-  "iso_compliance": "ISO Compliance",
-  "data_encryption": "Data Encryption",
-  "access_control": "Access Control",
-  "backup_recovery": "Backup and Recovery",
-  "compliance_report": "Compliance Report",
-  "security_audit": "Security Audit",
-  "risk_assessment": "Risk Assessment",
-  "privacy_policy": "Privacy Policy",
-  "terms_of_service": "Terms of Service",
-  "title": "Compliance",
-  "message": "Please make sure all workflow steps are followed."
+  "title": "Compliance and Security",
+  "message": "Mandatory digital signatures and complete approval traceability",
+  "security_policy": "All payment requests must be submitted through this platform with supporting documents, clear justification, and digital signatures at every stage.",
+  "data_protection": "Data Protection",
+  "audit_trail": "Complete Audit Trail",
+  "digital_signatures": "Digital Signatures",
+  "secure_storage": "Secure Storage"
 }

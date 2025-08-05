@@ -62,7 +62,7 @@ export default function Dashboard() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
-          <p className="mt-4 text-gray-600">{t("common.loading")}</p>
+          <p className="mt-4 text-gray-600">Chargement...</p>
         </div>
       </div>
     );
@@ -85,7 +85,7 @@ export default function Dashboard() {
                 />
                 <div>
                   <h1 className="text-lg md:text-xl font-bold text-gray-900">RTP Approval Workflow Manager</h1>
-                  <p className="text-xs md:text-sm text-gray-500">{t("header.subtitle")}</p>
+                  <p className="text-xs md:text-sm text-gray-500">Winners Chapel Belgique</p>
                 </div>
               </div>
             </div>
@@ -122,21 +122,21 @@ export default function Dashboard() {
           <div className="flex space-x-2 md:space-x-8 overflow-x-auto">
             <div className="py-4 px-2 border-b-2 border-primary text-primary font-medium text-xs md:text-sm whitespace-nowrap">
               <TrendingUp className="inline mr-1 md:mr-2 h-3 w-3 md:h-4 md:w-4" />
-              {t("nav.dashboard")}
+              Tableau de bord
             </div>
             <Link href="/new-rtp">
               <Button variant="ghost" className="py-4 px-2 font-medium text-xs md:text-sm whitespace-nowrap">
-                {t("nav.new_rtp")}
+                Nouveau RTP
               </Button>
             </Link>
             <Link href="/budget">
               <Button variant="ghost" className="py-4 px-2 font-medium text-xs md:text-sm whitespace-nowrap">
-                {t("nav.budget")}
+                Budget
               </Button>
             </Link>
             <Link href="/audit">
               <Button variant="ghost" className="py-4 px-2 font-medium text-xs md:text-sm whitespace-nowrap">
-                {t("nav.audit")}
+                Audit
               </Button>
             </Link>
             {(user as any)?.userRole === 'admin' && (
@@ -157,8 +157,8 @@ export default function Dashboard() {
           <div className="flex items-start space-x-3">
             <Flag className="text-blue-600 mt-1 h-5 w-5" />
             <div>
-              <h3 className="font-medium text-blue-900">{t("compliance.title")}</h3>
-              <p className="text-sm text-blue-800 mt-1">{t("compliance.message")}</p>
+              <h3 className="font-medium text-blue-900">Conformité et Sécurité</h3>
+              <p className="text-sm text-blue-800 mt-1">Signatures numériques obligatoires et traçabilité complète des approbations</p>
             </div>
           </div>
         </div>
@@ -179,11 +179,11 @@ export default function Dashboard() {
                 <Badge variant="secondary">LOCAL</Badge>
               </div>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                {t("level.local.title")}
+                CMC Brussels (Local)
               </h3>
-              <p className="text-gray-600 mb-4">{t("level.local.description")}</p>
+              <p className="text-gray-600 mb-4">Approbations au niveau de l'église locale pour les dépenses courantes</p>
               <div className="flex justify-between text-sm">
-                <span className="text-gray-500">{t("level.pending")}</span>
+                <span className="text-gray-500">En attente</span>
                 <span className="font-semibold text-orange-500">
                   {rtpsArray.filter((rtp: any) => 
                     rtp.level === "local" && !["completed", "rejected"].includes(rtp.status)
@@ -207,11 +207,11 @@ export default function Dashboard() {
                 <Badge className="bg-blue-100 text-blue-800">NATIONAL</Badge>
               </div>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                {t("level.national.title")}
+                BOT Belgium (National)
               </h3>
-              <p className="text-gray-600 mb-4">{t("level.national.description")}</p>
+              <p className="text-gray-600 mb-4">Approbations au niveau national par le Board of Trustees</p>
               <div className="flex justify-between text-sm">
-                <span className="text-gray-500">{t("level.pending")}</span>
+                <span className="text-gray-500">En attente</span>
                 <span className="font-semibold text-orange-500">
                   {rtpsArray.filter((rtp: any) => 
                     rtp.level === "national" && !["completed", "rejected"].includes(rtp.status)

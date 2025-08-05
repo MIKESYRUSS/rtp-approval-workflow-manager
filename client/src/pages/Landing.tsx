@@ -30,7 +30,7 @@ export default function Landing() {
             RTP Approval Workflow Manager
           </h1>
           <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-            {t("header.subtitle")}
+            Système de gestion des workflows d'approbation RTP pour Winners Chapel Belgique
           </p>
           
           <Button 
@@ -50,10 +50,10 @@ export default function Landing() {
                 <Shield className="text-primary text-xl" />
               </div>
               <h3 className="text-lg font-semibold mb-2">
-                {t("compliance.title")}
+                Conformité et Sécurité
               </h3>
               <p className="text-gray-600 text-sm">
-                {t("compliance.message")}
+                Signatures numériques obligatoires et traçabilité complète des approbations
               </p>
             </CardContent>
           </Card>

@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/tooltip";
 
 export function ComplianceFooter() {
-  const { t, language } = useI18n();
+  const { language } = useI18n();
 
   const getMicroText = () => {
     return language === "fr" 
