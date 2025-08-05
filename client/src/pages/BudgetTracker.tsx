@@ -81,14 +81,14 @@ export default function BudgetTracker() {
     enabled: selectedLevel === 'national',
   });
 
-  // Station budget queries (Liège, Antwerp)
+  // Station budget queries (Liège, Antwerp) - with proper endpoint calls
   const { data: liegeData, isLoading: liegeLoading } = useQuery<any>({
-    queryKey: ["/api/budget/station", "liege"],
+    queryKey: ["/api/budget/station/liege"],
     enabled: selectedLevel === 'liege',
   });
 
   const { data: antwerpData, isLoading: antwerpLoading } = useQuery<any>({
-    queryKey: ["/api/budget/station", "antwerp"],
+    queryKey: ["/api/budget/station/antwerp"], 
     enabled: selectedLevel === 'antwerp',
   });
 
@@ -301,49 +301,52 @@ export default function BudgetTracker() {
 
           <TabsContent value="overview" className="space-y-6">
             {/* Budget Categories Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="mobile-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {budgetCategories?.map((category: BudgetCategory) => {
                 const usagePercentage = getUsagePercentage(category.allocated, category.totalBudget);
                 const difference = category.totalBudget - category.allocated;
                 
                 return (
-                  <Card key={category.id} className="hover:shadow-lg transition-shadow">
-                    <CardHeader className="pb-3">
+                  <Card key={category.id} className="mobile-card hover:shadow-lg transition-shadow">
+                    <CardHeader className="mobile-padding pb-3">
                       <div className="flex items-center justify-between">
-                        <div className="flex items-center space-x-2">
-                          <Building className="h-5 w-5 text-primary" />
-                          <CardTitle className="text-sm font-medium">
+                        <div className="flex items-center space-x-2 min-w-0">
+                          <Building className="h-4 w-4 sm:h-5 sm:w-5 text-primary flex-shrink-0" />
+                          <CardTitle className="mobile-text text-xs sm:text-sm font-medium truncate">
                             {category.name}
                           </CardTitle>
                         </div>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => setSelectedCategory(category.id)}
-                        >
-                          <Eye className="h-4 w-4" />
-                        </Button>
+                        {selectedLevel === 'local' && (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setSelectedCategory(category.id)}
+                            className="flex-shrink-0"
+                          >
+                            <Eye className="h-3 w-3 sm:h-4 sm:w-4" />
+                          </Button>
+                        )}
                       </div>
                     </CardHeader>
-                    <CardContent className="space-y-4">
+                    <CardContent className="mobile-padding space-y-3 sm:space-y-4">
                       <div className="space-y-2">
-                        <div className="flex justify-between text-sm">
-                          <span className="text-gray-600">Total Budget</span>
+                        <div className="flex justify-between text-xs sm:text-sm">
+                          <span className="text-gray-600">Budget Total</span>
                           <span className="font-medium">
                             {formatCurrency(category.totalBudget)}
                           </span>
                         </div>
-                        <div className="flex justify-between text-sm">
-                          <span className="text-gray-600">Allocated</span>
+                        <div className="flex justify-between text-xs sm:text-sm">
+                          <span className="text-gray-600">Alloué</span>
                           <span className="font-medium text-green-600">
-                            {formatCurrency(category.allocated)}
+                            {formatCurrency(category.allocated || 0)}
                           </span>
                         </div>
                         <Progress 
                           value={usagePercentage} 
-                          className="h-2"
+                          className="h-1.5 sm:h-2"
                         />
-                        <div className="flex justify-between items-center text-sm">
+                        <div className="flex justify-between items-center text-xs sm:text-sm">
                           <span className="text-gray-600">
                             {usagePercentage.toFixed(1)}% utilisé
                           </span>
@@ -356,9 +359,18 @@ export default function BudgetTracker() {
                         </div>
                       </div>
                       
-                      <Badge variant="secondary" className="text-xs">
-                        {category.items.length} items
-                      </Badge>
+                      <div className="flex flex-wrap gap-1">
+                        <Badge variant="secondary" className="text-xs">
+                          {category.items?.length || 0} items
+                        </Badge>
+                        {selectedLevel !== 'local' && (
+                          <Badge variant="outline" className="text-xs">
+                            {selectedLevel === 'national' && 'BOT'}
+                            {selectedLevel === 'liege' && 'Liège'}
+                            {selectedLevel === 'antwerp' && 'Antwerp'}
+                          </Badge>
+                        )}
+                      </div>
                     </CardContent>
                   </Card>
                 );
