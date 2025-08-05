@@ -205,6 +205,10 @@ export const upsertUserSchema = createInsertSchema(users).pick({
   firstName: true,
   lastName: true,
   profileImageUrl: true,
+  userRole: true,
+  fullName: true,
+  level: true,
+  organization: true,
 });
 
 export const insertRtpSchema = createInsertSchema(rtps).omit({

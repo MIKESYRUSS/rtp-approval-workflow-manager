@@ -315,7 +315,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Admin-only RTP status management
-  app.put('/api/admin/rtps/:id/status', requireAdmin, async (req, res) => {
+  app.put('/api/admin/rtps/:id/status', requireAdmin, async (req: any, res) => {
     try {
       const { id } = req.params;
       const { status, assignedToId } = req.body;

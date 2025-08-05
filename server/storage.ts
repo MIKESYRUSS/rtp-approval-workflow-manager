@@ -122,7 +122,7 @@ export class DatabaseStorage implements IStorage {
       query = query.where(and(...conditions));
     }
     
-    return await query.orderBy(desc(rtps.createdAt));
+    return await query.orderBy(desc(rtps.createdAt)).execute();
   }
 
   async updateRtpStatus(id: string, status: string, assignedToId?: string): Promise<void> {
@@ -206,7 +206,7 @@ export class DatabaseStorage implements IStorage {
       query = query.where(eq(auditLogs.rtpId, rtpId));
     }
     
-    return await query.orderBy(desc(auditLogs.createdAt));
+    return await query.orderBy(desc(auditLogs.createdAt)).execute();
   }
 }
 

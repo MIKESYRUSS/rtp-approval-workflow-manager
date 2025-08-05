@@ -94,7 +94,7 @@ async function upsertUser(
     profileImageUrl: claims["profile_image_url"],
     userRole: userRole,
     fullName: `${claims["first_name"] || ""} ${claims["last_name"] || ""}`.trim() || "User",
-    level: orgInfo.level,
+    level: orgInfo.level as "local" | "national",
     organization: orgInfo.organization,
   });
 }
