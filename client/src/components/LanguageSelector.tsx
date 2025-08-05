@@ -19,7 +19,7 @@ export function LanguageSelector() {
             className="h-6 px-2 text-xs font-medium rounded-full transition-all hover:scale-105"
             title={t('languages.french')}
           >
-            🇫🇷 {t('languages.french')}
+            🇫🇷 FR
           </Button>
           <Button
             size="sm"
@@ -28,7 +28,7 @@ export function LanguageSelector() {
             className="h-6 px-2 text-xs font-medium rounded-full transition-all hover:scale-105"
             title={t('languages.english')}
           >
-            🇬🇧 {t('languages.english')}
+            🇬🇧 EN
           </Button>
         </div>
       </div>
@@ -43,7 +43,7 @@ export function LanguageSelector() {
             className="h-7 px-2 text-xs font-medium rounded-full transition-all active:scale-95"
             title={t('languages.french')}
           >
-            🇫🇷 {language === "fr" ? t('languages.french') : "FR"}
+            🇫🇷 FR
           </Button>
           <div className="w-px h-4 bg-gray-300"></div>
           <Button
@@ -53,7 +53,7 @@ export function LanguageSelector() {
             className="h-7 px-2 text-xs font-medium rounded-full transition-all active:scale-95"
             title={t('languages.english')}
           >
-            🇬🇧 {language === "en" ? t('languages.english') : "EN"}
+            🇬🇧 EN
           </Button>
         </div>
       </div>
