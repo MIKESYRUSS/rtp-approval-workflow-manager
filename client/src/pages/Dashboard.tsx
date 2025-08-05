@@ -69,45 +69,45 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-0">
+    <div className="min-h-screen bg-gray-50 pb-0 w-full overflow-x-hidden">
       <LanguageSelector />
       
       {/* Header */}
-      <header className="bg-white shadow-sm border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16 md:h-20">
-            <div className="flex items-center space-x-4">
-              <div className="flex items-center space-x-3">
+      <header className="mobile-header bg-white shadow-sm border-b border-gray-200 w-full">
+        <div className="container mx-auto px-3 sm:px-4">
+          <div className="flex justify-between items-center h-14 sm:h-16">
+            <div className="flex items-center space-x-2 sm:space-x-4 flex-1 min-w-0">
+              <div className="flex items-center space-x-2 sm:space-x-3 min-w-0">
                 <img 
                   src={winnersChapelLogo} 
                   alt="Winners Chapel" 
-                  className="w-10 h-10 md:w-12 md:h-12 object-contain rounded-lg"
+                  className="w-8 h-8 sm:w-10 sm:h-10 object-contain rounded-lg flex-shrink-0"
                 />
-                <div>
-                  <h1 className="text-lg md:text-xl font-bold text-gray-900">RTP Approval Workflow Manager</h1>
-                  <p className="text-xs md:text-sm text-gray-500">Winners Chapel Belgique</p>
+                <div className="min-w-0 flex-1">
+                  <h1 className="header-title text-sm sm:text-lg font-bold text-gray-900 truncate">RTP Approval Workflow</h1>
+                  <p className="text-xs text-gray-500 truncate">Winners Chapel Belgique</p>
                 </div>
               </div>
             </div>
-            <div className="flex items-center space-x-4">
-              <Button variant="ghost" size="sm" className="relative">
-                <Bell className="h-5 w-5" />
+            <div className="flex items-center space-x-2 sm:space-x-4 flex-shrink-0">
+              <Button variant="ghost" size="sm" className="relative p-2">
+                <Bell className="h-4 w-4 sm:h-5 sm:w-5" />
                 {pendingRtps.length > 0 && (
                   <Badge 
                     variant="destructive" 
-                    className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-xs"
+                    className="absolute -top-1 -right-1 h-4 w-4 sm:h-5 sm:w-5 flex items-center justify-center p-0 text-xs"
                   >
                     {pendingRtps.length}
                   </Badge>
                 )}
               </Button>
-              <div className="flex items-center space-x-2">
-                <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
-                  <span className="text-white text-sm font-medium">
+              <div className="flex items-center space-x-1 sm:space-x-2">
+                <div className="w-6 h-6 sm:w-8 sm:h-8 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+                  <span className="text-white text-xs sm:text-sm font-medium">
                     {(user as any)?.firstName?.[0] || (user as any)?.fullName?.[0] || "U"}
                   </span>
                 </div>
-                <span className="hidden md:block text-sm font-medium text-gray-900">
+                <span className="hidden sm:block text-sm font-medium text-gray-900 truncate max-w-20">
                   {(user as any)?.fullName || `${(user as any)?.firstName || ''} ${(user as any)?.lastName || ''}`.trim() || 'User'}
                 </span>
               </div>
@@ -117,72 +117,74 @@ export default function Dashboard() {
       </header>
 
       {/* Navigation Tabs */}
-      <div className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex space-x-2 md:space-x-8 overflow-x-auto">
-            <div className="py-4 px-2 border-b-2 border-primary text-primary font-medium text-xs md:text-sm whitespace-nowrap">
-              <TrendingUp className="inline mr-1 md:mr-2 h-3 w-3 md:h-4 md:w-4" />
+      <div className="mobile-nav bg-white border-b border-gray-200 w-full">
+        <div className="container mx-auto px-3 sm:px-4">
+          <div className="flex space-x-2 sm:space-x-4 overflow-x-auto scrollbar-hide">
+            <div className="py-3 px-2 border-b-2 border-primary text-primary font-medium text-xs sm:text-sm whitespace-nowrap">
+              <TrendingUp className="inline mr-1 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4" />
               Tableau de bord
             </div>
             <Link href="/new-rtp">
-              <Button variant="ghost" className="py-4 px-2 font-medium text-xs md:text-sm whitespace-nowrap">
+              <div className="py-3 px-2 text-gray-500 hover:text-primary font-medium text-xs sm:text-sm whitespace-nowrap cursor-pointer transition-colors">
                 Nouveau RTP
-              </Button>
+              </div>
             </Link>
             <Link href="/budget">
-              <Button variant="ghost" className="py-4 px-2 font-medium text-xs md:text-sm whitespace-nowrap">
+              <div className="py-3 px-2 text-gray-500 hover:text-primary font-medium text-xs sm:text-sm whitespace-nowrap cursor-pointer transition-colors">
+                <DollarSign className="inline mr-1 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4" />
                 Budget
-              </Button>
+              </div>
             </Link>
             <Link href="/audit">
-              <Button variant="ghost" className="py-4 px-2 font-medium text-xs md:text-sm whitespace-nowrap">
+              <div className="py-3 px-2 text-gray-500 hover:text-primary font-medium text-xs sm:text-sm whitespace-nowrap cursor-pointer transition-colors">
+                <Shield className="inline mr-1 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4" />
                 Audit
-              </Button>
+              </div>
             </Link>
             {(user as any)?.userRole === 'admin' && (
               <Link href="/admin">
-                <Button variant="ghost" className="py-4 px-2 font-medium text-xs md:text-sm whitespace-nowrap">
-                  <Shield className="inline mr-1 md:mr-2 h-3 w-3 md:h-4 md:w-4" />
-                  Admin Panel
-                </Button>
+                <div className="py-3 px-2 text-gray-500 hover:text-primary font-medium text-xs sm:text-sm whitespace-nowrap cursor-pointer transition-colors">
+                  <Building className="inline mr-1 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4" />
+                  Admin
+                </div>
               </Link>
             )}
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 mobile-content">
+      <div className="mobile-content container mx-auto px-3 sm:px-4 py-2 w-full">
         {/* Compliance Notice */}
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4">
-          <div className="flex items-start space-x-3">
-            <Flag className="text-blue-600 mt-1 h-5 w-5" />
-            <div>
-              <h3 className="font-medium text-blue-900">Conformité et Sécurité</h3>
-              <p className="text-sm text-blue-800 mt-1">Signatures numériques obligatoires et traçabilité complète des approbations</p>
+        <div className="mobile-card bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4 w-full">
+          <div className="flex items-start space-x-2 sm:space-x-3">
+            <Flag className="text-blue-600 mt-1 h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
+            <div className="min-w-0 flex-1">
+              <h3 className="font-medium text-blue-900 text-sm sm:text-base">Conformité et Sécurité</h3>
+              <p className="text-xs sm:text-sm text-blue-800 mt-1">Signatures numériques obligatoires et traçabilité complète des approbations</p>
             </div>
           </div>
         </div>
 
         {/* Level Selection */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <div className="mobile-grid grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-4 w-full">
           <Card 
-            className={`cursor-pointer transition-all hover:shadow-lg ${
+            className={`mobile-card cursor-pointer transition-all hover:shadow-lg w-full ${
               selectedLevel === "local" ? "ring-2 ring-primary" : ""
             }`}
             onClick={() => setSelectedLevel("local")}
           >
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
-                  <Building className="text-white text-xl" />
+            <CardContent className="p-3 sm:p-6">
+              <div className="flex items-center justify-between mb-3 sm:mb-4">
+                <div className="w-8 h-8 sm:w-12 sm:h-12 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Building className="text-white text-sm sm:text-xl" />
                 </div>
-                <Badge variant="secondary">LOCAL</Badge>
+                <Badge variant="secondary" className="text-xs">LOCAL</Badge>
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">
+              <h3 className="mobile-title text-base sm:text-xl font-semibold text-gray-900 mb-2">
                 CMC Brussels (Local)
               </h3>
-              <p className="text-gray-600 mb-4">Approbations au niveau de l'église locale pour les dépenses courantes</p>
-              <div className="flex justify-between text-sm">
+              <p className="text-xs sm:text-sm text-gray-600 mb-3 sm:mb-4">Approbations au niveau de l'église locale pour les dépenses courantes</p>
+              <div className="flex justify-between text-xs sm:text-sm">
                 <span className="text-gray-500">En attente</span>
                 <span className="font-semibold text-orange-500">
                   {rtpsArray.filter((rtp: any) => 
@@ -194,23 +196,23 @@ export default function Dashboard() {
           </Card>
 
           <Card 
-            className={`cursor-pointer transition-all hover:shadow-lg ${
+            className={`mobile-card cursor-pointer transition-all hover:shadow-lg w-full ${
               selectedLevel === "national" ? "ring-2 ring-primary" : ""
             }`}
             onClick={() => setSelectedLevel("national")}
           >
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center">
-                  <Flag className="text-white text-xl" />
+            <CardContent className="p-3 sm:p-6">
+              <div className="flex items-center justify-between mb-3 sm:mb-4">
+                <div className="w-8 h-8 sm:w-12 sm:h-12 bg-green-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Flag className="text-white text-sm sm:text-xl" />
                 </div>
-                <Badge className="bg-blue-100 text-blue-800">NATIONAL</Badge>
+                <Badge className="bg-blue-100 text-blue-800 text-xs">NATIONAL</Badge>
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">
+              <h3 className="mobile-title text-base sm:text-xl font-semibold text-gray-900 mb-2">
                 BOT Belgium (National)
               </h3>
-              <p className="text-gray-600 mb-4">Approbations au niveau national par le Board of Trustees</p>
-              <div className="flex justify-between text-sm">
+              <p className="text-xs sm:text-sm text-gray-600 mb-3 sm:mb-4">Approbations au niveau national par le Board of Trustees</p>
+              <div className="flex justify-between text-xs sm:text-sm">
                 <span className="text-gray-500">En attente</span>
                 <span className="font-semibold text-orange-500">
                   {rtpsArray.filter((rtp: any) => 

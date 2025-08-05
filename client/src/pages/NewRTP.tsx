@@ -184,35 +184,35 @@ export default function NewRTP() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 w-full overflow-x-hidden">
       <LanguageSelector />
       
       {/* Header */}
-      <div className="bg-white shadow-sm border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center space-x-4">
+      <div className="mobile-header bg-white shadow-sm border-b border-gray-200 w-full">
+        <div className="container mx-auto px-3 sm:px-4 py-3 sm:py-4">
+          <div className="flex items-center space-x-2 sm:space-x-4 min-w-0">
             <Link href="/">
-              <Button variant="ghost" size="sm">
-                <ArrowLeft className="h-4 w-4 mr-2" />
-                Retour au tableau de bord
+              <Button variant="ghost" size="sm" className="mobile-button p-2 sm:px-3">
+                <ArrowLeft className="h-4 w-4 sm:mr-2" />
+                <span className="hidden sm:inline">Retour au tableau de bord</span>
               </Button>
             </Link>
-            <div>
-              <h1 className="text-2xl font-bold text-gray-900">Nouvelle demande RTP</h1>
-              <p className="text-sm text-gray-600">Créer une nouvelle demande de paiement avec workflow d'approbation complet</p>
+            <div className="min-w-0 flex-1">
+              <h1 className="mobile-title text-lg sm:text-2xl font-bold text-gray-900 truncate">Nouvelle demande RTP</h1>
+              <p className="hidden sm:block text-sm text-gray-600">Créer une nouvelle demande de paiement avec workflow d'approbation complet</p>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>Nouvelle demande RTP</CardTitle>
+      <div className="mobile-content container mx-auto px-3 sm:px-4 py-4 sm:py-6 w-full">
+        <Card className="mobile-card w-full">
+          <CardHeader className="p-3 sm:p-6">
+            <CardTitle className="mobile-title text-lg sm:text-xl">Nouvelle demande RTP</CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="p-3 sm:p-6">
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6 w-full">
                 {/* RTP Type */}
                 <FormField
                   control={form.control}
@@ -224,20 +224,20 @@ export default function NewRTP() {
                         <RadioGroup
                           onValueChange={field.onChange}
                           defaultValue={field.value}
-                          className="grid grid-cols-2 gap-4"
+                          className="mobile-grid grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 w-full"
                         >
-                          <div className="flex items-center space-x-2 border border-gray-200 rounded-lg p-4 hover:border-primary">
+                          <div className="flex items-center space-x-2 border border-gray-200 rounded-lg p-3 sm:p-4 hover:border-primary w-full">
                             <RadioGroupItem value="rof" id="rof" />
-                            <Label htmlFor="rof" className="flex-1">
-                              <div className="font-medium">ROF</div>
-                              <div className="text-sm text-gray-500">Dépenses courantes et récurrentes</div>
+                            <Label htmlFor="rof" className="flex-1 min-w-0">
+                              <div className="font-medium text-sm sm:text-base">ROF</div>
+                              <div className="text-xs sm:text-sm text-gray-500">Dépenses courantes et récurrentes</div>
                             </Label>
                           </div>
-                          <div className="flex items-center space-x-2 border border-gray-200 rounded-lg p-4 hover:border-primary">
+                          <div className="flex items-center space-x-2 border border-gray-200 rounded-lg p-3 sm:p-4 hover:border-primary w-full">
                             <RadioGroupItem value="capex" id="capex" />
-                            <Label htmlFor="capex" className="flex-1">
-                              <div className="font-medium">CAPEX</div>
-                              <div className="text-sm text-gray-500">Acquisitions d'équipements et investissements</div>
+                            <Label htmlFor="capex" className="flex-1 min-w-0">
+                              <div className="font-medium text-sm sm:text-base">CAPEX</div>
+                              <div className="text-xs sm:text-sm text-gray-500">Acquisitions d'équipements et investissements</div>
                             </Label>
                           </div>
                         </RadioGroup>
@@ -256,7 +256,7 @@ export default function NewRTP() {
                       <FormLabel>Niveau d'approbation</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
-                          <SelectTrigger>
+                          <SelectTrigger className="mobile-input w-full">
                             <SelectValue placeholder="Sélectionner le niveau" />
                           </SelectTrigger>
                         </FormControl>
@@ -275,13 +275,13 @@ export default function NewRTP() {
                   control={form.control}
                   name="description"
                   render={({ field }) => (
-                    <FormItem>
+                    <FormItem className="w-full">
                       <FormLabel>Description</FormLabel>
                       <FormControl>
                         <Textarea
                           {...field}
                           placeholder="Décrivez brièvement l'objet de cette demande..."
-                          className="h-24"
+                          className="mobile-input h-24 w-full"
                         />
                       </FormControl>
                       <FormMessage />
@@ -294,13 +294,13 @@ export default function NewRTP() {
                   control={form.control}
                   name="justification"
                   render={({ field }) => (
-                    <FormItem>
+                    <FormItem className="w-full">
                       <FormLabel>Justification</FormLabel>
                       <FormControl>
                         <Textarea
                           {...field}
                           placeholder="Expliquez pourquoi cette dépense est nécessaire..."
-                          className="h-24"
+                          className="mobile-input h-24 w-full"
                         />
                       </FormControl>
                       <FormMessage />
@@ -313,11 +313,11 @@ export default function NewRTP() {
                   control={form.control}
                   name="unitBeneficiary"
                   render={({ field }) => (
-                    <FormItem>
+                    <FormItem className="w-full">
                       <FormLabel>Unité bénéficiaire</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
-                          <SelectTrigger>
+                          <SelectTrigger className="mobile-input w-full">
                             <SelectValue placeholder="Sélectionner l'unité bénéficiaire" />
                           </SelectTrigger>
                         </FormControl>
@@ -339,13 +339,13 @@ export default function NewRTP() {
                   control={form.control}
                   name="unitBudgetCategory"
                   render={({ field }) => (
-                    <FormItem>
+                    <FormItem className="w-full">
                       <FormLabel>Catégorie budgétaire de l'unité</FormLabel>
                       <FormControl>
                         <Input
                           {...field}
                           placeholder="Entrer la ligne budgétaire spécifique pour cette unité"
-                          className="w-full"
+                          className="mobile-input w-full"
                         />
                       </FormControl>
                       <FormMessage />
@@ -358,17 +358,17 @@ export default function NewRTP() {
                   control={form.control}
                   name="amount"
                   render={({ field }) => (
-                    <FormItem>
+                    <FormItem className="w-full">
                       <FormLabel>Montant</FormLabel>
                       <FormControl>
-                        <div className="relative">
-                          <span className="absolute left-3 top-2 text-gray-500">€</span>
+                        <div className="relative w-full">
+                          <span className="absolute left-3 top-3 sm:top-2 text-gray-500">€</span>
                           <Input
                             {...field}
                             type="number"
                             step="0.01"
                             placeholder="0.00"
-                            className="pl-8"
+                            className="mobile-input pl-8 w-full"
                           />
                         </div>
                       </FormControl>
@@ -378,9 +378,9 @@ export default function NewRTP() {
                 />
 
                 {/* File Attachments */}
-                <div>
+                <div className="w-full">
                   <Label className="text-sm font-medium">Pièces jointes</Label>
-                  <div className="mt-2">
+                  <div className="mt-2 w-full">
                     <FileUpload
                       onFilesChange={setFiles}
                       title="Télécharger les fichiers"
@@ -391,9 +391,9 @@ export default function NewRTP() {
                 </div>
 
                 {/* Digital Signature */}
-                <div>
+                <div className="w-full">
                   <Label className="text-sm font-medium">Signature numérique</Label>
-                  <div className="mt-2">
+                  <div className="mt-2 w-full">
                     <SignatureCanvas
                       onSignatureChange={setSignature}
                       width={400}
@@ -403,19 +403,19 @@ export default function NewRTP() {
                 </div>
 
                 {/* Submit Buttons */}
-                <div className="flex space-x-4 pt-6">
+                <div className="mobile-grid flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 pt-6 w-full">
                   <Button
                     type="button"
                     variant="outline"
                     onClick={saveDraft}
-                    className="flex-1"
+                    className="mobile-button flex-1 w-full"
                     disabled={isSubmitting}
                   >
                     Sauvegarder brouillon
                   </Button>
                   <Button
                     type="submit"
-                    className="flex-1"
+                    className="mobile-button flex-1 w-full"
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? (

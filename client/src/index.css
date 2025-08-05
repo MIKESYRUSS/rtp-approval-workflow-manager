@@ -198,73 +198,183 @@
 }
 
 /* Enhanced mobile responsiveness for native app experience */
-@media (max-width: 768px) {
-  .signature-pad {
-    min-height: 100px;
+/* Responsive breakpoints: Mobile-first approach */
+@media (max-width: 640px) {
+  /* Force mobile layout for all screen elements */
+  * {
+    box-sizing: border-box;
   }
   
-  .workflow-step {
-    @apply w-10 h-10 text-sm;
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
   }
   
-  /* Mobile-first enhancements */
-  .mobile-card {
+  /* Container and layout fixes */
+  .container {
+    width: 100% !important;
+    max-width: 100vw !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    margin: 0 !important;
+  }
+  
+  /* Fix for cards and components overflowing */
+  .card, .mobile-card {
+    width: 100% !important;
+    max-width: calc(100vw - 32px) !important;
     border-radius: 12px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     margin-bottom: 12px;
+    overflow: hidden;
   }
   
+  /* Mobile header improvements */
   .mobile-header {
     position: sticky;
     top: 0;
     z-index: 50;
     backdrop-filter: blur(10px);
     background-color: rgba(255, 255, 255, 0.95);
+    width: 100%;
+    padding: 8px 16px;
   }
   
+  /* Navigation improvements for mobile */
   .mobile-nav {
     padding: 8px 0;
     border-bottom: 1px solid rgba(0, 0, 0, 0.1);
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
   }
   
+  .mobile-nav::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Content padding and spacing */
   .mobile-content {
     padding: 16px;
     padding-bottom: 80px;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
   }
   
   /* Touch-friendly interactive elements */
-  .mobile-button {
-    min-height: 44px;
+  .mobile-button, button {
+    min-height: 44px !important;
     border-radius: 8px;
     font-weight: 500;
-    padding: 12px 16px;
+    padding: 12px 16px !important;
+    width: 100%;
+    max-width: 100%;
+    font-size: 16px;
   }
   
-  .mobile-input {
-    font-size: 16px; /* Prevents zoom on iOS */
-    border-radius: 8px;
-    padding: 12px;
-    min-height: 44px;
+  /* Input improvements for mobile */
+  .mobile-input, input, textarea, select {
+    font-size: 16px !important; /* Prevents zoom on iOS */
+    border-radius: 8px !important;
+    padding: 12px !important;
+    min-height: 44px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
   }
   
   /* Grid adjustments for mobile */
-  .mobile-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
+  .mobile-grid, .grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    width: 100% !important;
   }
   
   /* Typography scaling for mobile */
-  .mobile-title {
-    font-size: 1.5rem;
-    line-height: 2rem;
+  .mobile-title, h1, h2 {
+    font-size: 1.25rem !important;
+    line-height: 1.75rem !important;
   }
   
-  .mobile-subtitle {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
+  .mobile-subtitle, h3, h4 {
+    font-size: 1rem !important;
+    line-height: 1.5rem !important;
+  }
+  
+  /* Table responsiveness */
+  table {
+    width: 100% !important;
+    display: block !important;
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+  }
+  
+  /* Signature pad mobile improvements */
+  .signature-pad {
+    min-height: 120px !important;
+    width: 100% !important;
+    max-width: calc(100vw - 32px) !important;
+    touch-action: none;
+  }
+  
+  /* Workflow step improvements */
+  .workflow-step {
+    @apply w-8 h-8 text-xs;
+    min-width: 32px !important;
+  }
+  
+  /* Form improvements */
+  .form-field {
+    width: 100% !important;
+    margin-bottom: 16px !important;
+  }
+  
+  /* Flex container fixes */
+  .flex {
+    flex-wrap: wrap !important;
+  }
+  
+  .flex > * {
+    min-width: 0 !important;
+  }
+  
+  /* Modal and dialog improvements */
+  .modal, .dialog {
+    width: 95vw !important;
+    max-width: 95vw !important;
+    max-height: 90vh !important;
+    margin: 16px !important;
+  }
+  
+  /* Header title responsiveness */
+  .header-title {
+    font-size: 1rem !important;
+    line-height: 1.25rem !important;
+  }
+  
+  /* Badge and status improvements */
+  .badge {
+    font-size: 0.75rem !important;
+    padding: 4px 8px !important;
+  }
+  
+  /* Prevent horizontal scroll */
+  .max-w-7xl, .max-w-6xl, .max-w-5xl, .max-w-4xl {
+    max-width: 100vw !important;
+    width: 100% !important;
+  }
+  
+  /* Hide scrollbars but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
   }
 }
 

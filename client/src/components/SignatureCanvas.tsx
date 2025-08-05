@@ -164,15 +164,15 @@ export function SignatureCanvas({
           userSelect: 'none'
         }}
         // Mouse events
-        onMouseDown={startDrawing}
-        onMouseMove={draw}
-        onMouseUp={stopDrawing}
-        onMouseLeave={stopDrawing}
+        onMouseDown={(e) => startDrawing(e)}
+        onMouseMove={(e) => draw(e)}
+        onMouseUp={(e) => stopDrawing(e)}
+        onMouseLeave={(e) => stopDrawing(e)}
         // Touch events for finger input
-        onTouchStart={startDrawing}
-        onTouchMove={draw}
-        onTouchEnd={stopDrawing}
-        onTouchCancel={stopDrawing}
+        onTouchStart={(e) => startDrawing(e)}
+        onTouchMove={(e) => draw(e)}
+        onTouchEnd={(e) => stopDrawing(e)}
+        onTouchCancel={(e) => stopDrawing(e)}
       />
       <div className="flex justify-between items-center">
         <div className="flex items-center space-x-2 text-sm text-gray-500">
