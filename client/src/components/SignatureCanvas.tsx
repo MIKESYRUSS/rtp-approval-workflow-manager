@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { PenTool, Eraser } from "lucide-react";
+import { PenTool, Eraser, Smartphone } from "lucide-react";
 
 interface SignatureCanvasProps {
   onSignatureChange: (signature: string) => void;
@@ -18,8 +18,13 @@ export function SignatureCanvas({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isDrawing, setIsDrawing] = useState(false);
   const [hasSignature, setHasSignature] = useState(false);
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
 
   useEffect(() => {
+    // Detect touch capability
+    const isTouchCapable = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    setIsTouchDevice(isTouchCapable);
+
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -30,27 +35,55 @@ export function SignatureCanvas({
     canvas.width = width;
     canvas.height = height;
 
-    // Set drawing styles
+    // Set drawing styles optimized for touch/finger input
     ctx.strokeStyle = "#000000";
-    ctx.lineWidth = 2;
+    ctx.lineWidth = isTouchCapable ? 4 : 2; // Thicker lines for finger drawing
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
+    ctx.shadowColor = isTouchCapable ? "#000000" : "transparent";
+    ctx.shadowBlur = isTouchCapable ? 1 : 0; // Slight shadow for better visibility on touch
 
     // Fill with white background
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, width, height);
   }, [width, height]);
 
-  const startDrawing = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  // Get coordinates from mouse or touch event
+  const getEventCoordinates = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return { x: 0, y: 0 };
+
+    const rect = canvas.getBoundingClientRect();
+    
+    // Handle touch events
+    if ('touches' in e) {
+      const touch = e.touches[0] || e.changedTouches[0];
+      return {
+        x: touch.clientX - rect.left,
+        y: touch.clientY - rect.top
+      };
+    }
+    
+    // Handle mouse events
+    return {
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top
+    };
+  };
+
+  const startDrawing = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
     if (disabled) return;
+    
+    // Prevent scrolling on touch devices
+    if ('touches' in e) {
+      e.preventDefault();
+    }
     
     setIsDrawing(true);
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const { x, y } = getEventCoordinates(e);
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -59,15 +92,18 @@ export function SignatureCanvas({
     ctx.moveTo(x, y);
   };
 
-  const draw = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  const draw = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
     if (!isDrawing || disabled) return;
+
+    // Prevent scrolling on touch devices
+    if ('touches' in e) {
+      e.preventDefault();
+    }
 
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const { x, y } = getEventCoordinates(e);
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -78,8 +114,14 @@ export function SignatureCanvas({
     setHasSignature(true);
   };
 
-  const stopDrawing = () => {
+  const stopDrawing = (e?: React.TouchEvent<HTMLCanvasElement>) => {
     if (!isDrawing) return;
+    
+    // Prevent scrolling on touch devices
+    if (e && 'touches' in e) {
+      e.preventDefault();
+    }
+    
     setIsDrawing(false);
     
     // Convert canvas to base64
@@ -108,18 +150,45 @@ export function SignatureCanvas({
     <div className="space-y-2">
       <canvas
         ref={canvasRef}
-        className={`border-2 border-dashed rounded-lg cursor-crosshair ${
-          disabled ? 'bg-gray-100 cursor-not-allowed' : 'bg-white hover:border-primary'
-        }`}
+        className={`border-2 border-dashed rounded-lg touch-none select-none transition-all duration-200 ${
+          disabled 
+            ? 'bg-gray-100 cursor-not-allowed' 
+            : isTouchDevice 
+              ? 'bg-white hover:border-primary active:border-blue-500 cursor-pointer shadow-sm hover:shadow-md' 
+              : 'bg-white hover:border-primary cursor-crosshair'
+        } ${isDrawing && isTouchDevice ? 'border-blue-500 shadow-lg' : ''}`}
+        style={{ 
+          touchAction: 'none', // Prevent default touch behaviors
+          WebkitTouchCallout: 'none', // Disable iOS callout
+          WebkitUserSelect: 'none', // Disable iOS text selection
+          userSelect: 'none'
+        }}
+        // Mouse events
         onMouseDown={startDrawing}
         onMouseMove={draw}
         onMouseUp={stopDrawing}
         onMouseLeave={stopDrawing}
+        // Touch events for finger input
+        onTouchStart={startDrawing}
+        onTouchMove={draw}
+        onTouchEnd={stopDrawing}
+        onTouchCancel={stopDrawing}
       />
       <div className="flex justify-between items-center">
         <div className="flex items-center space-x-2 text-sm text-gray-500">
-          <PenTool className="w-4 h-4" />
-          <span>Sign with your mouse or touch device</span>
+          {isTouchDevice ? (
+            <>
+              <Smartphone className="w-4 h-4 text-blue-500" />
+              <span className="font-medium text-blue-600">
+                Sign with your finger on the touch screen
+              </span>
+            </>
+          ) : (
+            <>
+              <PenTool className="w-4 h-4" />
+              <span>Sign with your mouse or touch device</span>
+            </>
+          )}
         </div>
         <Button
           type="button"

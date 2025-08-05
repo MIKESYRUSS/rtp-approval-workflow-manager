@@ -10,7 +10,15 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes (August 2025)
 
-### Real Budget Data Integration (Latest)
+### Touch-Optimized Digital Signatures (Latest)
+- **Finger Input Support**: Enhanced SignatureCanvas for tactile screen finger drawing
+- **Touch Detection**: Automatic detection of touch-capable devices with optimized UI
+- **Finger-Friendly Drawing**: Thicker lines (4px) and enhanced visual feedback for finger input
+- **Touch Event Handling**: Complete touch event support (touchstart, touchmove, touchend, touchcancel)
+- **Mobile Optimization**: Prevents scrolling, text selection, and iOS callouts during signature capture
+- **Visual Feedback**: Dynamic border colors and shadows during touch interaction
+
+### Real Budget Data Integration
 - **2025 Brussels ROF Budget**: Integrated authentic Excel budget data from Winners Chapel Belgium
 - **Real Budget Categories**: 8+ actual church units with real allocations (Church Office: €36,105.84, Children's Church: €3,000, etc.)
 - **Budget Tracking System**: Complete budget tracker with real data from 38 budget tabs
