@@ -1,0 +1,17 @@
+{
+  "dashboard": "Dashboard",
+  "new_rtp": "New RTP",
+  "budget": "Budget",
+  "audit": "Audit",
+  "admin": "Administration",
+  "profile": "Profile",
+  "settings": "Settings",
+  "logout": "Logout",
+  "home": "Home",
+  "rtps": "RTP Requests",
+  "my_rtps": "My RTPs",
+  "all_rtps": "All RTPs",
+  "pending_approvals": "Pending Approvals",
+  "completed": "Completed",
+  "rejected": "Rejected"
+}

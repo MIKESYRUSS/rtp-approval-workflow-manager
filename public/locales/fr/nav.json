@@ -1,0 +1,17 @@
+{
+  "dashboard": "Tableau de bord",
+  "new_rtp": "Nouveau RTP",
+  "budget": "Budget",
+  "audit": "Audit",
+  "admin": "Administration",
+  "profile": "Profil",
+  "settings": "Paramètres",
+  "logout": "Déconnexion",
+  "home": "Accueil",
+  "rtps": "Demandes RTP",
+  "my_rtps": "Mes RTP",
+  "all_rtps": "Tous les RTP",
+  "pending_approvals": "Approbations en attente",
+  "completed": "Terminé",
+  "rejected": "Rejeté"
+}

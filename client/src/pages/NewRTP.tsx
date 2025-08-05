@@ -7,7 +7,7 @@ import { useLocation } from "wouter";
 import { LanguageSelector } from "@/components/LanguageSelector";
 import { SignatureCanvas } from "@/components/SignatureCanvas";
 import { FileUpload } from "@/components/FileUpload";
-import { useI18n } from "@/hooks/useI18n";
+import { useI18n } from "@/lib/i18n";
 import { useToast } from "@/hooks/use-toast";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { apiRequest } from "@/lib/queryClient";

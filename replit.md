@@ -73,8 +73,21 @@ Preferred communication style: Simple, everyday language.
 
 ### Internationalization
 - **Multi-language Support**: French and English with client-side language switching
-- **Translation System**: JSON-based translation files with React hooks for language management
+- **Comprehensive Translation System**: Structured JSON-based translation files organized by feature
+- **Translation File Structure**: 
+  - Navigation: `nav.json` (Dashboard, RTPs, Budget, Audit navigation)
+  - Level Management: `level.json` (Local/National level selection and descriptions)
+  - Dashboard: `dashboard.json` (Statistics, recent activity, quick actions)
+  - Compliance: `compliance.json` (Security tooltips, audit trail messaging)
+  - Filtering: `filter.json` (Status, type, date range, sorting options)
+  - Forms: `form.json` (Validation messages, button labels, file uploads)
+  - RTP Management: `rtp.json` (Request creation, workflow, signatures)
+  - Workflow: `workflow.json` (Step names, status tracking, approvals)
+  - Budget: `budget.json` (Categories, tracking, allocation terminology)
+  - Admin Panel: `admin.json` (User management, system settings)
+  - Common Terms: `common.json` (Shared UI elements, currencies, languages)
 - **User Preference**: Language preference stored in user profile and localStorage
+- **Translation Coverage**: Complete bilingual support for all UI elements, forms, and system messages
 
 ### Workflow Management
 - **Status Tracking**: Multi-step approval process with defined states (draft, initiated, validation, approval, etc.)

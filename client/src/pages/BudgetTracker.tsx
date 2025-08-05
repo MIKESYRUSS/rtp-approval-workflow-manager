@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { LanguageSelector } from "@/components/LanguageSelector";
-import { useI18n } from "@/hooks/useI18n";
+import { useI18n } from "@/lib/i18n";
 import { 
   DollarSign, 
   TrendingUp, 

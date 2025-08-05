@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { LanguageSelector } from "@/components/LanguageSelector";
-import { useI18n } from "@/hooks/useI18n";
+import { useI18n } from "@/lib/i18n";
 import { Church, Shield, FileText, Users } from "lucide-react";
 import winnersChapelLogo from "@assets/Winners-Chapel-Logo-scaled_1754092407056.webp";
 

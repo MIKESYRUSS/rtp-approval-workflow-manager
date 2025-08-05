@@ -1,5 +1,5 @@
 import { Shield } from "lucide-react";
-import { useI18n } from "@/hooks/useI18n";
+import { useI18n } from "@/lib/i18n";
 import {
   Tooltip,
   TooltipContent,

@@ -1,0 +1,24 @@
+{
+  "local": "Local",
+  "national": "National",
+  "select_level": "Sélectionner le niveau",
+  "local_description": "CMC Brussels - Niveau local",
+  "national_description": "BOT Belgium - Niveau national",
+  "organization": "Organisation",
+  "cmc_brussels": "CMC Brussels",
+  "bot_belgium": "BOT Belgium",
+  "level_required": "Le niveau est requis",
+  "church_level": "Niveau église",
+  "board_level": "Niveau conseil",
+  "local_church": "Église locale",
+  "national_board": "Conseil national",
+  "local": {
+    "title": "Niveau Local",
+    "description": "Requêtes locales en attente"
+  },
+  "national": {
+    "title": "Niveau National",
+    "description": "Requêtes nationales en attente"
+  },
+  "pending": "En attente"
+}

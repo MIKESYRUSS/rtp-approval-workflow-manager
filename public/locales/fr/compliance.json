@@ -1,0 +1,21 @@
+{
+  "compliance_shield": "Conformité et sécurité",
+  "digital_signatures": "Signatures numériques requises",
+  "audit_trail": "Piste d'audit complète",
+  "data_protection": "Protection des données",
+  "secure_workflow": "Flux de travail sécurisé",
+  "compliance_tooltip": "Ce système respecte les normes de conformité et de sécurité. Toutes les actions sont enregistrées dans la piste d'audit. Les signatures numériques sont obligatoires pour chaque étape d'approbation.",
+  "security_tooltip": "Sécurité renforcée avec authentification, chiffrement des données et protection contre les accès non autorisés.",
+  "gdpr_compliance": "Conformité RGPD",
+  "iso_compliance": "Conformité ISO",
+  "data_encryption": "Chiffrement des données",
+  "access_control": "Contrôle d'accès",
+  "backup_recovery": "Sauvegarde et récupération",
+  "compliance_report": "Rapport de conformité",
+  "security_audit": "Audit de sécurité",
+  "risk_assessment": "Évaluation des risques",
+  "privacy_policy": "Politique de confidentialité",
+  "terms_of_service": "Conditions d'utilisation",
+  "title": "Conformité",
+  "message": "Merci de respecter toutes les étapes du processus."
+}
