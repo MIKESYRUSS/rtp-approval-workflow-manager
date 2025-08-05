@@ -72,7 +72,7 @@ export default function AuditTrail() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center w-full">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
           <p className="mt-4 text-gray-600">Chargement...</p>
@@ -82,149 +82,141 @@ export default function AuditTrail() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 w-full overflow-x-hidden">
       <LanguageSelector />
       
       {/* Header */}
-      <div className="bg-white shadow-sm border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
+      <div className="mobile-header bg-white border-b sticky top-0 z-10 w-full">
+        <div className="mobile-container px-3 sm:px-4">
+          <div className="flex items-center justify-between h-14 sm:h-16">
+            <div className="flex items-center space-x-2 sm:space-x-4 flex-1 min-w-0">
               <Link href="/">
-                <Button variant="ghost" size="sm">
-                  <ArrowLeft className="h-4 w-4 mr-2" />
-                  Back to Dashboard
+                <Button variant="ghost" size="sm" className="mobile-button p-2 sm:px-3">
+                  <ArrowLeft className="h-4 w-4 sm:mr-2" />
+                  <span className="hidden sm:inline">Retour au tableau de bord</span>
                 </Button>
               </Link>
-              <div>
-                <h1 className="text-2xl font-bold text-gray-900">Piste d'audit</h1>
-                <p className="text-sm text-gray-600">Complete audit trail of all RTP activities</p>
+              <div className="min-w-0 flex-1">
+                <h1 className="mobile-title text-lg sm:text-xl font-semibold text-gray-900 truncate">
+                  Piste d'audit
+                </h1>
+                <p className="hidden sm:block text-sm text-gray-500 truncate">
+                  Historique complet des actions RTP
+                </p>
               </div>
             </div>
-            <Button onClick={exportAuditLog} variant="outline">
-              <Download className="h-4 w-4 mr-2" />
-              Export Report
-            </Button>
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        {/* Filters */}
-        <Card className="mb-6">
-          <CardHeader>
-            <CardTitle className="flex items-center space-x-2">
-              <Filter className="h-5 w-5" />
-              <span>Filters</span>
-            </CardTitle>
+      <div className="mobile-content mobile-container px-3 sm:px-4 py-4 sm:py-8">
+        {/* Search and Filters */}
+        <Card className="mobile-card mb-4 sm:mb-6">
+          <CardHeader className="mobile-padding">
+            <CardTitle className="mobile-title">Filtres de recherche</CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <div className="relative">
-                <Search className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
+          <CardContent className="mobile-padding">
+            <div className="mobile-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Recherche</label>
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                  <Input
+                    placeholder="Rechercher dans les logs..."
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className="mobile-input pl-10"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Action</label>
+                <Select value={actionFilter} onValueChange={setActionFilter}>
+                  <SelectTrigger className="mobile-input">
+                    <SelectValue placeholder="Toutes les actions" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Toutes les actions</SelectItem>
+                    <SelectItem value="RTP_CREATED">RTP Créé</SelectItem>
+                    <SelectItem value="WORKFLOW_STEP_UPDATED">Étape Mise à Jour</SelectItem>
+                    <SelectItem value="FILES_UPLOADED">Fichiers Téléchargés</SelectItem>
+                    <SelectItem value="STATUS_CHANGED">Statut Modifié</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">RTP ID</label>
                 <Input
-                  placeholder="Search activities..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-9"
+                  placeholder="Filtrer par RTP..."
+                  value={rtpFilter}
+                  onChange={(e) => setRtpFilter(e.target.value)}
+                  className="mobile-input"
                 />
               </div>
-              
-              <Select value={actionFilter} onValueChange={setActionFilter}>
-                <SelectTrigger>
-                  <SelectValue placeholder="All Actions" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Actions</SelectItem>
-                  <SelectItem value="RTP_CREATED">RTP Created</SelectItem>
-                  <SelectItem value="WORKFLOW_STEP_UPDATED">Workflow Updated</SelectItem>
-                  <SelectItem value="FILES_UPLOADED">Files Uploaded</SelectItem>
-                  <SelectItem value="STATUS_CHANGED">Status Changed</SelectItem>
-                </SelectContent>
-              </Select>
-
-              <Input
-                placeholder="Filter by RTP ID..."
-                value={rtpFilter}
-                onChange={(e) => setRtpFilter(e.target.value)}
-              />
-
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setSearchTerm("");
-                  setActionFilter("all");
-                  setRtpFilter("");
-                }}
-              >
-                Clear Filters
-              </Button>
+              <div className="flex items-end">
+                <Button 
+                  onClick={exportAuditLog}
+                  className="mobile-button w-full"
+                  variant="outline"
+                >
+                  <Download className="h-4 w-4 mr-2" />
+                  <span className="hidden sm:inline">Exporter</span>
+                </Button>
+              </div>
             </div>
           </CardContent>
         </Card>
 
-        {/* Audit Trail */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Audit Trail ({filteredLogs.length} activities)</CardTitle>
+        {/* Audit Logs */}
+        <Card className="mobile-card">
+          <CardHeader className="mobile-padding">
+            <CardTitle className="mobile-title">Journaux d'audit</CardTitle>
+            <p className="mobile-subtitle text-gray-600">
+              {filteredLogs.length} entrée(s) trouvée(s)
+            </p>
           </CardHeader>
-          <CardContent>
+          <CardContent className="mobile-padding">
             {filteredLogs.length === 0 ? (
-              <div className="text-center py-12">
-                <FileText className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-                <h3 className="text-lg font-medium text-gray-900 mb-2">No Activities Found</h3>
-                <p className="text-gray-600">
-                  {searchTerm || actionFilter !== "all" || rtpFilter
-                    ? "No activities match your current filters."
-                    : "No audit activities recorded yet."
-                  }
-                </p>
+              <div className="text-center py-8">
+                <FileText className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                <p className="text-gray-500">Aucun journal d'audit trouvé</p>
               </div>
             ) : (
               <div className="space-y-4">
                 {filteredLogs.map((log: any) => (
-                  <div
-                    key={log.id}
-                    className="flex items-start space-x-4 p-4 border border-gray-200 rounded-lg hover:bg-gray-50"
-                  >
-                    <div className="flex-shrink-0 mt-1">
-                      {getActionIcon(log.action)}
-                    </div>
-                    
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center space-x-3 mb-2">
-                        <Badge className={getActionColor(log.action)}>
-                          {formatActionName(log.action)}
-                        </Badge>
-                        
-                        {log.rtpId && (
-                          <Link href={`/rtp/${log.rtpId}`}>
-                            <Badge variant="outline" className="hover:bg-blue-50 cursor-pointer">
-                              {log.rtpId}
-                            </Badge>
-                          </Link>
-                        )}
-                        
-                        <span className="text-sm text-gray-500">
-                          {new Date(log.createdAt).toLocaleString()}
-                        </span>
+                  <div key={log.id} className="border rounded-lg p-4 hover:bg-gray-50 transition-colors">
+                    <div className="flex items-start space-x-3">
+                      <div className="flex-shrink-0 mt-1">
+                        {getActionIcon(log.action)}
                       </div>
-                      
-                      {log.details && (
-                        <p className="text-sm text-gray-700 mb-2">{log.details}</p>
-                      )}
-                      
-                      <div className="flex items-center space-x-4 text-xs text-gray-500">
-                        <div className="flex items-center space-x-1">
-                          <User className="h-3 w-3" />
-                          <span>User ID: {log.userId}</span>
-                        </div>
-                        
-                        {log.ipAddress && (
-                          <div className="flex items-center space-x-1">
-                            <span>IP: {log.ipAddress}</span>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between">
+                          <div className="flex-1">
+                            <div className="flex items-center space-x-2 mb-2">
+                              <Badge className={`${getActionColor(log.action)} text-xs`}>
+                                {formatActionName(log.action)}
+                              </Badge>
+                              {log.rtpId && (
+                                <Badge variant="outline" className="text-xs">
+                                  RTP: {log.rtpId}
+                                </Badge>
+                              )}
+                            </div>
+                            <p className="text-sm text-gray-900 mb-1">
+                              {log.details || 'Aucun détail disponible'}
+                            </p>
+                            <div className="flex items-center space-x-4 text-xs text-gray-500">
+                              <div className="flex items-center space-x-1">
+                                <User className="h-3 w-3" />
+                                <span>{log.userId || 'Système'}</span>
+                              </div>
+                              <div className="flex items-center space-x-1">
+                                <Clock className="h-3 w-3" />
+                                <span>{new Date(log.createdAt).toLocaleString('fr-FR')}</span>
+                              </div>
+                            </div>
                           </div>
-                        )}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -233,45 +225,6 @@ export default function AuditTrail() {
             )}
           </CardContent>
         </Card>
-
-        {/* Audit Statistics */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-6">
-          <Card>
-            <CardContent className="p-4 text-center">
-              <div className="text-2xl font-bold text-blue-600 mb-2">
-                {auditLogs.filter((log: any) => log.action === "RTP_CREATED").length}
-              </div>
-              <div className="text-sm text-gray-600">RTPs Created</div>
-            </CardContent>
-          </Card>
-          
-          <Card>
-            <CardContent className="p-4 text-center">
-              <div className="text-2xl font-bold text-orange-600 mb-2">
-                {auditLogs.filter((log: any) => log.action === "WORKFLOW_STEP_UPDATED").length}
-              </div>
-              <div className="text-sm text-gray-600">Workflow Updates</div>
-            </CardContent>
-          </Card>
-          
-          <Card>
-            <CardContent className="p-4 text-center">
-              <div className="text-2xl font-bold text-green-600 mb-2">
-                {auditLogs.filter((log: any) => log.action === "FILES_UPLOADED").length}
-              </div>
-              <div className="text-sm text-gray-600">File Uploads</div>
-            </CardContent>
-          </Card>
-          
-          <Card>
-            <CardContent className="p-4 text-center">
-              <div className="text-2xl font-bold text-purple-600 mb-2">
-                {new Set(auditLogs.map((log: any) => log.userId)).size}
-              </div>
-              <div className="text-sm text-gray-600">Active Users</div>
-            </CardContent>
-          </Card>
-        </div>
       </div>
     </div>
   );

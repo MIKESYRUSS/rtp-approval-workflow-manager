@@ -104,28 +104,29 @@ export default function BudgetTracker() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 w-full overflow-x-hidden">
+      <LanguageSelector />
+      
       {/* Header */}
-      <div className="bg-white border-b sticky top-0 z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <div className="flex items-center space-x-4">
+      <div className="mobile-header bg-white border-b sticky top-0 z-10 w-full">
+        <div className="mobile-container px-3 sm:px-4">
+          <div className="flex items-center justify-between h-14 sm:h-16">
+            <div className="flex items-center space-x-2 sm:space-x-4 flex-1 min-w-0">
               <Link href="/">
-                <Button variant="ghost" size="sm">
-                  <ArrowLeft className="h-4 w-4 mr-2" />
-                  Retour
+                <Button variant="ghost" size="sm" className="mobile-button p-2 sm:px-3">
+                  <ArrowLeft className="h-4 w-4 sm:mr-2" />
+                  <span className="hidden sm:inline">Retour</span>
                 </Button>
               </Link>
-              <div>
-                <h1 className="text-xl font-semibold text-gray-900">
+              <div className="min-w-0 flex-1">
+                <h1 className="mobile-title text-lg sm:text-xl font-semibold text-gray-900 truncate">
                   Suivi budgétaire
                 </h1>
-                <p className="text-sm text-gray-500">
+                <p className="hidden sm:block text-sm text-gray-500 truncate">
                   2025 Brussels ROF Budget - Winners Chapel Belgium
                 </p>
               </div>
             </div>
-            <LanguageSelector />
           </div>
         </div>
       </div>

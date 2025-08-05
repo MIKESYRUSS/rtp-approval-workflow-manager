@@ -15,6 +15,25 @@ export function SignatureCanvas({
   height = 150, 
   disabled = false 
 }: SignatureCanvasProps) {
+  // Make canvas responsive
+  const [canvasWidth, setCanvasWidth] = useState(width);
+  const [canvasHeight, setCanvasHeight] = useState(height);
+
+  useEffect(() => {
+    const updateCanvasSize = () => {
+      if (window.innerWidth < 640) { // Mobile breakpoint
+        setCanvasWidth(Math.min(width, window.innerWidth - 48)); // Account for padding
+        setCanvasHeight(Math.min(height, 120)); // Reduce height on mobile
+      } else {
+        setCanvasWidth(width);
+        setCanvasHeight(height);
+      }
+    };
+
+    updateCanvasSize();
+    window.addEventListener('resize', updateCanvasSize);
+    return () => window.removeEventListener('resize', updateCanvasSize);
+  }, [width, height]);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isDrawing, setIsDrawing] = useState(false);
   const [hasSignature, setHasSignature] = useState(false);
@@ -32,12 +51,12 @@ export function SignatureCanvas({
     if (!ctx) return;
 
     // Set canvas size
-    canvas.width = width;
-    canvas.height = height;
+    canvas.width = canvasWidth;
+    canvas.height = canvasHeight;
 
     // Set drawing styles optimized for touch/finger input
     ctx.strokeStyle = "#000000";
-    ctx.lineWidth = isTouchCapable ? 4 : 2; // Thicker lines for finger drawing
+    ctx.lineWidth = isTouchCapable ? 2.5 : 1.5; // Reduced line thickness
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     ctx.shadowColor = isTouchCapable ? "#000000" : "transparent";
@@ -45,8 +64,8 @@ export function SignatureCanvas({
 
     // Fill with white background
     ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, width, height);
-  }, [width, height]);
+    ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+  }, [canvasWidth, canvasHeight]);
 
   // Get coordinates from mouse or touch event
   const getEventCoordinates = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
@@ -140,15 +159,16 @@ export function SignatureCanvas({
     if (!ctx) return;
 
     ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, width, height);
+    ctx.fillRect(0, 0, canvasWidth, canvasHeight);
     
     setHasSignature(false);
     onSignatureChange("");
   };
 
   return (
-    <div className="space-y-2">
-      <canvas
+    <div className="space-y-2 w-full">
+      <div className="w-full flex justify-center">
+        <canvas
         ref={canvasRef}
         className={`border-2 border-dashed rounded-lg touch-none select-none transition-all duration-200 ${
           disabled 
@@ -166,14 +186,15 @@ export function SignatureCanvas({
         // Mouse events
         onMouseDown={(e) => startDrawing(e)}
         onMouseMove={(e) => draw(e)}
-        onMouseUp={(e) => stopDrawing(e)}
-        onMouseLeave={(e) => stopDrawing(e)}
+        onMouseUp={() => stopDrawing()}
+        onMouseLeave={() => stopDrawing()}
         // Touch events for finger input
         onTouchStart={(e) => startDrawing(e)}
         onTouchMove={(e) => draw(e)}
         onTouchEnd={(e) => stopDrawing(e)}
         onTouchCancel={(e) => stopDrawing(e)}
-      />
+        />
+      </div>
       <div className="flex justify-between items-center">
         <div className="flex items-center space-x-2 text-sm text-gray-500">
           {isTouchDevice ? (

@@ -143,6 +143,90 @@
   @apply border-primary bg-blue-50;
 }
 
+/* Mobile Responsiveness Utilities */
+.mobile-header {
+  @apply sticky top-0 z-40 w-full;
+}
+
+.mobile-content {
+  @apply pb-20; /* Space for language selector */
+}
+
+.mobile-card {
+  @apply shadow-sm border-0 sm:shadow-md sm:border;
+}
+
+.mobile-title {
+  @apply text-base sm:text-xl md:text-2xl;
+}
+
+.mobile-subtitle {
+  @apply text-sm sm:text-base;
+}
+
+.mobile-button {
+  @apply h-10 sm:h-9 text-sm px-3 sm:px-4;
+}
+
+.mobile-input {
+  @apply h-10 sm:h-9 text-sm;
+}
+
+.mobile-textarea {
+  @apply min-h-[80px] sm:min-h-[100px] text-sm;
+}
+
+.mobile-grid {
+  @apply gap-3 sm:gap-4 lg:gap-6;
+}
+
+.mobile-spacing {
+  @apply space-y-3 sm:space-y-4 lg:space-y-6;
+}
+
+.mobile-padding {
+  @apply p-3 sm:p-4 lg:p-6;
+}
+
+.mobile-margin {
+  @apply m-3 sm:m-4 lg:m-6;
+}
+
+/* Mobile form optimizations */
+@media (max-width: 640px) {
+  .mobile-form {
+    @apply space-y-4;
+  }
+  
+  .mobile-form-field {
+    @apply w-full;
+  }
+  
+  .mobile-form-buttons {
+    @apply flex-col space-y-3 space-x-0;
+  }
+  
+  /* Touch-friendly selects */
+  .mobile-select {
+    @apply min-h-[44px];
+  }
+  
+  /* Improved mobile typography */
+  .mobile-text {
+    @apply text-sm leading-relaxed;
+  }
+  
+  /* Mobile-friendly cards */
+  .mobile-card-padding {
+    @apply px-4 py-3;
+  }
+  
+  /* Responsive containers */
+  .mobile-container {
+    @apply px-4 mx-auto max-w-full;
+  }
+}
+
 /* Mobile content container */
 .mobile-content {
   min-height: calc(100vh - 180px);
