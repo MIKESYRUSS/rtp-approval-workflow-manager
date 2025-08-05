@@ -388,3 +388,19 @@
     page-break-before: always;
   }
 }
+
+/* Language selector styling for enhanced experience */
+.language-selector {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 9999;
+}
+
+/* Additional language selector mobile improvements */
+@media (max-width: 640px) {
+  .language-selector {
+    bottom: 8px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+  }
+}

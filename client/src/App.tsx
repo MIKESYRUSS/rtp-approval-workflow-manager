@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ComplianceFooter } from "@/components/ComplianceFooter";
+import { LanguageSelector } from "@/components/LanguageSelector";
 import { useAuth } from "@/hooks/useAuth";
 import { useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
@@ -89,6 +90,7 @@ function App() {
               <Router />
             </div>
             <ComplianceFooter />
+            <LanguageSelector />
           </div>
           <Toaster />
         </TooltipProvider>
