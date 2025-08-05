@@ -40,7 +40,7 @@ export default function RtpDetails() {
     },
     onSuccess: () => {
       toast({
-        title: t("common.success"),
+        title: "Succès",
         description: "Workflow step updated successfully",
       });
       queryClient.invalidateQueries({ queryKey: ["/api/rtps", id] });
@@ -59,7 +59,7 @@ export default function RtpDetails() {
       }
       
       toast({
-        title: t("common.error"),
+        title: "Erreur",
         description: "Failed to update workflow step",
         variant: "destructive",
       });
@@ -69,8 +69,8 @@ export default function RtpDetails() {
   const handleReject = async () => {
     if (!rejectionReason.trim()) {
       toast({
-        title: t("common.error"),
-        description: t("workflow.rejection_required"),
+        title: "Erreur",
+        description: "Une raison de rejet est requise",
         variant: "destructive",
       });
       return;
@@ -116,8 +116,8 @@ export default function RtpDetails() {
   const handleApprove = async () => {
     if (!signature) {
       toast({
-        title: t("common.error"),
-        description: "Digital signature is required",
+        title: "Erreur",
+        description: "Signature numérique requise",
         variant: "destructive",
       });
       return;
@@ -126,8 +126,8 @@ export default function RtpDetails() {
     const currentStep = rtp?.workflowSteps?.find((step: any) => step.status === "in_progress");
     if (!currentStep) {
       toast({
-        title: t("common.error"),
-        description: "No active workflow step found",
+        title: "Erreur",
+        description: "Aucune étape de workflow active trouvée",
         variant: "destructive",
       });
       return;

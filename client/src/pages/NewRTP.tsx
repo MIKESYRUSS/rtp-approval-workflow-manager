@@ -91,7 +91,7 @@ export default function NewRTP() {
     },
     onSuccess: (rtp) => {
       toast({
-        title: t("common.success"),
+        title: "Succès",
         description: `RTP ${rtp.rtpNumber} created successfully`,
       });
       queryClient.invalidateQueries({ queryKey: ["/api/rtps"] });

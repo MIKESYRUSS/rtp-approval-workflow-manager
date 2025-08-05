@@ -97,7 +97,7 @@ export default function BudgetTracker() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
-          <p className="mt-4 text-gray-600">{t("common.loading")}</p>
+          <p className="mt-4 text-gray-600">Chargement...</p>
         </div>
       </div>
     );
@@ -113,12 +113,12 @@ export default function BudgetTracker() {
               <Link href="/">
                 <Button variant="ghost" size="sm">
                   <ArrowLeft className="h-4 w-4 mr-2" />
-                  {t("common.back")}
+                  Retour
                 </Button>
               </Link>
               <div>
                 <h1 className="text-xl font-semibold text-gray-900">
-                  {t("budget.title")}
+                  Suivi budgétaire
                 </h1>
                 <p className="text-sm text-gray-500">
                   2025 Brussels ROF Budget - Winners Chapel Belgium

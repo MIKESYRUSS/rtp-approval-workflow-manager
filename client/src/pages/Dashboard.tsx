@@ -226,14 +226,14 @@ export default function Dashboard() {
         <Card>
           <CardHeader>
             <div className="flex items-center justify-between">
-              <CardTitle>{t("dashboard.recent_rtps")}</CardTitle>
+              <CardTitle>RTPs Récents</CardTitle>
               <div className="flex space-x-2">
                 <Select value={typeFilter} onValueChange={setTypeFilter}>
                   <SelectTrigger className="w-32">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">{t("filter.all_types")}</SelectItem>
+                    <SelectItem value="all">Tous les types</SelectItem>
                     <SelectItem value="rof">ROF</SelectItem>
                     <SelectItem value="capex">CAPEX</SelectItem>
                   </SelectContent>
@@ -243,7 +243,7 @@ export default function Dashboard() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">{t("filter.all_status")}</SelectItem>
+                    <SelectItem value="all">Tous les statuts</SelectItem>
                     <SelectItem value="initiated">Initiated</SelectItem>
                     <SelectItem value="secretary_validation">Validation</SelectItem>
                     <SelectItem value="budget_confirmation">Budget</SelectItem>
@@ -261,7 +261,7 @@ export default function Dashboard() {
                 <h3 className="text-lg font-medium text-gray-900 mb-2">No RTPs found</h3>
                 <p className="text-gray-600 mb-4">Get started by creating your first RTP request.</p>
                 <Link href="/new-rtp">
-                  <Button>{t("nav.new_rtp")}</Button>
+                  <Button>Nouveau RTP</Button>
                 </Link>
               </div>
             ) : (
