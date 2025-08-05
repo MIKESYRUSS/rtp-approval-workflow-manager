@@ -52,7 +52,7 @@ interface BudgetSummary {
 export default function BudgetTracker() {
   const { t } = useI18n();
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [selectedLevel, setSelectedLevel] = useState<'local' | 'national'>('local');
+  const [selectedLevel, setSelectedLevel] = useState<'local' | 'national' | 'liege' | 'antwerp'>('local');
   
   // Local budget queries
   const { data: localBudgetCategories, isLoading: localCategoriesLoading } = useQuery<BudgetCategory[]>({
@@ -81,16 +81,37 @@ export default function BudgetTracker() {
     enabled: selectedLevel === 'national',
   });
 
+  // Station budget queries (Liège, Antwerp)
+  const { data: liegeData, isLoading: liegeLoading } = useQuery<any>({
+    queryKey: ["/api/budget/station", "liege"],
+    enabled: selectedLevel === 'liege',
+  });
+
+  const { data: antwerpData, isLoading: antwerpLoading } = useQuery<any>({
+    queryKey: ["/api/budget/station", "antwerp"],
+    enabled: selectedLevel === 'antwerp',
+  });
+
   const { data: categoryDetails } = useQuery<BudgetCategory>({
     queryKey: ["/api/budget/category", selectedCategory],
     enabled: !!selectedCategory && selectedLevel === 'local',
   });
 
   // Combine data based on selected level
-  const budgetCategories = selectedLevel === 'local' ? localBudgetCategories : nationalBudgetCategories;
-  const budgetSummary = selectedLevel === 'local' ? localBudgetSummary : nationalBudgetSummary;
+  const budgetCategories = selectedLevel === 'local' ? localBudgetCategories : 
+                          selectedLevel === 'national' ? nationalBudgetCategories :
+                          selectedLevel === 'liege' ? liegeData?.categories :
+                          selectedLevel === 'antwerp' ? antwerpData?.categories : [];
+  
+  const budgetSummary = selectedLevel === 'local' ? localBudgetSummary : 
+                       selectedLevel === 'national' ? nationalBudgetSummary :
+                       selectedLevel === 'liege' ? liegeData?.summary :
+                       selectedLevel === 'antwerp' ? antwerpData?.summary : null;
 
-  const isLoading = (selectedLevel === 'local' ? (localCategoriesLoading || localSummaryLoading) : (nationalCategoriesLoading || nationalSummaryLoading || nationalDataLoading));
+  const isLoading = selectedLevel === 'local' ? (localCategoriesLoading || localSummaryLoading) : 
+                   selectedLevel === 'national' ? (nationalCategoriesLoading || nationalSummaryLoading || nationalDataLoading) :
+                   selectedLevel === 'liege' ? liegeLoading :
+                   selectedLevel === 'antwerp' ? antwerpLoading : false;
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('fr-BE', {
@@ -147,10 +168,10 @@ export default function BudgetTracker() {
                   Suivi budgétaire
                 </h1>
                 <p className="hidden sm:block text-sm text-gray-500 truncate">
-                  {selectedLevel === 'local' 
-                    ? '2025 Brussels ROF Budget - Winners Chapel Belgium'
-                    : '2025 National ROF Budget - BOT Belgium'
-                  }
+                  {selectedLevel === 'local' && '2025 Brussels ROF Budget - Winners Chapel Belgium'}
+                  {selectedLevel === 'national' && '2025 National ROF Budget - BOT Belgium'}
+                  {selectedLevel === 'liege' && '2025 Liège ROF Budget - Winners Chapel Liège'}
+                  {selectedLevel === 'antwerp' && '2025 Antwerp ROF Budget - Winners Chapel Antwerp'}
                 </p>
               </div>
             </div>
@@ -160,26 +181,46 @@ export default function BudgetTracker() {
 
       {/* Level Selection Tabs */}
       <div className="mobile-container px-3 sm:px-4 py-2">
-        <div className="flex space-x-1 bg-gray-100 rounded-lg p-1">
+        <div className="flex flex-wrap gap-1 bg-gray-100 rounded-lg p-1">
           <button 
             onClick={() => setSelectedLevel('local')}
-            className={`flex-1 py-2 px-3 rounded-md text-sm font-medium transition-colors ${
+            className={`flex-1 min-w-[120px] py-2 px-3 rounded-md text-xs sm:text-sm font-medium transition-colors ${
               selectedLevel === 'local' 
                 ? 'bg-white text-primary shadow-sm' 
                 : 'text-gray-600 hover:text-gray-900'
             }`}
           >
-            Local (CMC Brussels)
+            Brussels
           </button>
           <button 
             onClick={() => setSelectedLevel('national')}
-            className={`flex-1 py-2 px-3 rounded-md text-sm font-medium transition-colors ${
+            className={`flex-1 min-w-[120px] py-2 px-3 rounded-md text-xs sm:text-sm font-medium transition-colors ${
               selectedLevel === 'national' 
                 ? 'bg-white text-primary shadow-sm' 
                 : 'text-gray-600 hover:text-gray-900'
             }`}
           >
-            National (BOT Belgium)
+            National
+          </button>
+          <button 
+            onClick={() => setSelectedLevel('liege')}
+            className={`flex-1 min-w-[120px] py-2 px-3 rounded-md text-xs sm:text-sm font-medium transition-colors ${
+              selectedLevel === 'liege' 
+                ? 'bg-white text-primary shadow-sm' 
+                : 'text-gray-600 hover:text-gray-900'
+            }`}
+          >
+            Liège
+          </button>
+          <button 
+            onClick={() => setSelectedLevel('antwerp')}
+            className={`flex-1 min-w-[120px] py-2 px-3 rounded-md text-xs sm:text-sm font-medium transition-colors ${
+              selectedLevel === 'antwerp' 
+                ? 'bg-white text-primary shadow-sm' 
+                : 'text-gray-600 hover:text-gray-900'
+            }`}
+          >
+            Antwerp
           </button>
         </div>
       </div>
@@ -261,7 +302,7 @@ export default function BudgetTracker() {
           <TabsContent value="overview" className="space-y-6">
             {/* Budget Categories Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {budgetCategories?.map((category) => {
+              {budgetCategories?.map((category: BudgetCategory) => {
                 const usagePercentage = getUsagePercentage(category.allocated, category.totalBudget);
                 const difference = category.totalBudget - category.allocated;
                 

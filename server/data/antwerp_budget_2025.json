@@ -1,0 +1,570 @@
+{
+  "level": "local",
+  "organization": "Winners Chapel Antwerp",
+  "station": "antwerp",
+  "year": 2025,
+  "currency": "EUR",
+  "categories": [
+    {
+      "id": "antwerp_church_office",
+      "name": "Antwerp - CHURCH OFFICE",
+      "level": "local",
+      "station": "antwerp",
+      "totalBudget": 6594.796,
+      "allocated": 0,
+      "remaining": 6594.796,
+      "items": [
+        {
+          "description": "Theme of the year official banners EN&FR",
+          "justification": "In order to have a visual that reminds us of the prophetic vision of the year, in addition a recommendation of the past MIS",
+          "amount": 192.12,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Prophetic focus of the month Banners EN&FR",
+          "justification": "Another recommandation of the past Mis to let the members and invitees to know the season we are in, 39,20/month",
+          "amount": 940.8,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Special Events",
+          "justification": "(Church outreach and worker's event)",
+          "amount": 1000.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Facility repairs & maintenance",
+          "justification": "",
+          "amount": 1500.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Security bill",
+          "justification": "",
+          "amount": 360.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Photocopying & Printing",
+          "justification": "",
+          "amount": 360.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Telehone & fax",
+          "justification": "60€    *  12 months    +INTERNET",
+          "amount": 720.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "5072.92",
+          "justification": "1521.876",
+          "amount": 1521.876,
+          "approved": true,
+          "station": "antwerp"
+        }
+      ],
+      "lastUpdated": "2025-01-01"
+    },
+    {
+      "id": "antwerp_children's_church",
+      "name": "Antwerp - CHILDREN'S CHURCH",
+      "level": "local",
+      "station": "antwerp",
+      "totalBudget": 360.0,
+      "allocated": 0,
+      "remaining": 360.0,
+      "items": [
+        {
+          "description": "Refreshment",
+          "justification": "Refreshment for the children provision of 30€ x 12 month",
+          "amount": 360.0,
+          "approved": true,
+          "station": "antwerp"
+        }
+      ],
+      "lastUpdated": "2025-01-01"
+    },
+    {
+      "id": "antwerp_media",
+      "name": "Antwerp - MEDIA",
+      "level": "local",
+      "station": "antwerp",
+      "totalBudget": 110.0,
+      "allocated": 0,
+      "remaining": 110.0,
+      "items": [
+        {
+          "description": "Canva",
+          "justification": "for flyers design",
+          "amount": 110.0,
+          "approved": true,
+          "station": "antwerp"
+        }
+      ],
+      "lastUpdated": "2025-01-01"
+    },
+    {
+      "id": "antwerp_sanctuary",
+      "name": "Antwerp - SANCTUARY",
+      "level": "local",
+      "station": "antwerp",
+      "totalBudget": 600.0,
+      "allocated": 0,
+      "remaining": 600.0,
+      "items": [
+        {
+          "description": "Cleaning products",
+          "justification": "so we can keep the church clean",
+          "amount": 600.0,
+          "approved": true,
+          "station": "antwerp"
+        }
+      ],
+      "lastUpdated": "2025-01-01"
+    },
+    {
+      "id": "antwerp_cmc",
+      "name": "Antwerp - CMC",
+      "level": "local",
+      "station": "antwerp",
+      "totalBudget": 600.0,
+      "allocated": 0,
+      "remaining": 600.0,
+      "items": [
+        {
+          "description": "refreshment",
+          "justification": "for cmc monthly meeting",
+          "amount": 600.0,
+          "approved": true,
+          "station": "antwerp"
+        }
+      ],
+      "lastUpdated": "2025-01-01"
+    },
+    {
+      "id": "antwerp_lookup_table",
+      "name": "Antwerp - Lookup Table",
+      "level": "local",
+      "station": "antwerp",
+      "totalBudget": 336116.0,
+      "allocated": 0,
+      "remaining": 336116.0,
+      "items": [
+        {
+          "description": "Gift Aid Recovered",
+          "justification": "",
+          "amount": 4640.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Income From All Services",
+          "justification": "",
+          "amount": 40.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Interest Received",
+          "justification": "",
+          "amount": 4100.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Paypal Receipts",
+          "justification": "",
+          "amount": 4200.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Shiloh Sacrifice income collected for HQ",
+          "justification": "",
+          "amount": 4930.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Advertisement and Publicity",
+          "justification": "",
+          "amount": 7315.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Audit Fees",
+          "justification": "",
+          "amount": 7555.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Bank Charges",
+          "justification": "",
+          "amount": 5540.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Bank Charges- Paypal",
+          "justification": "",
+          "amount": 5545.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Bookshop Cost Of Sales",
+          "justification": "",
+          "amount": 7345.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Bookshop Sales",
+          "justification": "",
+          "amount": 6300.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Church Gift Aid Envelopes",
+          "justification": "",
+          "amount": 5330.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Cleaning Costs",
+          "justification": "",
+          "amount": 5365.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Computer Supplies and Software (<£500)",
+          "justification": "",
+          "amount": 5435.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Electricity",
+          "justification": "",
+          "amount": 5385.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Employers NI",
+          "justification": "",
+          "amount": 7405.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "European Winners Convention Income",
+          "justification": "",
+          "amount": 6035.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Evangelism & Publicity",
+          "justification": "",
+          "amount": 5315.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Furniture & Fixtures (< £500)",
+          "justification": "",
+          "amount": 5320.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Gross Salaries Account",
+          "justification": "",
+          "amount": 7410.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Honorarium",
+          "justification": "",
+          "amount": 5425.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Hotel & Accomodation",
+          "justification": "",
+          "amount": 5310.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Hotel & Accomodation",
+          "justification": "",
+          "amount": 7310.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Insurance - Combined",
+          "justification": "",
+          "amount": 5455.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Insurance - Vehicles",
+          "justification": "",
+          "amount": 5460.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Internet Subscription",
+          "justification": "",
+          "amount": 5515.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Miscellaneous Service Costs",
+          "justification": "",
+          "amount": 5335.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Motor Vehicle Running Costs",
+          "justification": "",
+          "amount": 5475.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Office Consumables",
+          "justification": "",
+          "amount": 5495.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Other Bookshop Costs",
+          "justification": "",
+          "amount": 7350.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Other Equipment (< £500)",
+          "justification": "",
+          "amount": 5325.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Other Equipment (< £500)",
+          "justification": "",
+          "amount": 7325.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Other Financial charges",
+          "justification": "",
+          "amount": 5550.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Other Governance Expenses",
+          "justification": "",
+          "amount": 7560.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Other Premises Expenses",
+          "justification": "",
+          "amount": 5400.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Photocopying & Printing",
+          "justification": "",
+          "amount": 5480.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Postage & Couriers",
+          "justification": "",
+          "amount": 5490.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Premises Security",
+          "justification": "",
+          "amount": 5375.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Prof. Fees/ Consultants",
+          "justification": "",
+          "amount": 7430.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Refreshments",
+          "justification": "",
+          "amount": 5510.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Refreshments",
+          "justification": "",
+          "amount": 7510.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Rent & Rates",
+          "justification": "",
+          "amount": 7360.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Repairs & Maint -Day To Day",
+          "justification": "",
+          "amount": 5370.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Staff Relocation Expense Account",
+          "justification": "",
+          "amount": 7416.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Stationery",
+          "justification": "",
+          "amount": 5500.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Sundry Administative Expenses",
+          "justification": "",
+          "amount": 5525.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Suspense",
+          "justification": "",
+          "amount": 9900.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Telephone & Fax",
+          "justification": "",
+          "amount": 5505.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Training",
+          "justification": "",
+          "amount": 5465.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Travel & Subsistence",
+          "justification": "",
+          "amount": 5470.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Travel & Subsistence",
+          "justification": "",
+          "amount": 7470.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Travel & Subsistence",
+          "justification": "",
+          "amount": 7470.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Volunteer Expenses",
+          "justification": "",
+          "amount": 5420.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Waste Disposal",
+          "justification": "",
+          "amount": 5395.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Water Rates",
+          "justification": "",
+          "amount": 5380.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Website Costs",
+          "justification": "",
+          "amount": 5520.0,
+          "approved": true,
+          "station": "antwerp"
+        },
+        {
+          "description": "Welfare - MEMBERS",
+          "justification": "",
+          "amount": 5355.0,
+          "approved": true,
+          "station": "antwerp"
+        }
+      ],
+      "lastUpdated": "2025-01-01"
+    }
+  ],
+  "summary": {
+    "totalBudget": 344380.796,
+    "totalAllocated": 0,
+    "totalRemaining": 344380.796,
+    "categoriesCount": 6
+  }
+}

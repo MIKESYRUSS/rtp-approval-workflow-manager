@@ -263,6 +263,65 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Station budget routes (Liège, Antwerp)
+  app.get('/api/budget/stations', isAuthenticated, async (req, res) => {
+    try {
+      const stations = ['liege', 'antwerp'];
+      const stationBudgets = [];
+      
+      for (const station of stations) {
+        try {
+          const stationBudgetPath = path.join(__dirname, 'data', `${station}_budget_2025.json`);
+          if (fs.existsSync(stationBudgetPath)) {
+            const stationBudgetData = JSON.parse(fs.readFileSync(stationBudgetPath, 'utf8'));
+            stationBudgets.push(stationBudgetData);
+          }
+        } catch (stationError) {
+          console.warn(`Warning: Could not load ${station} budget:`, String(stationError));
+        }
+      }
+      
+      res.json(stationBudgets);
+    } catch (error) {
+      console.error("Error fetching station budgets:", error);
+      res.status(500).json({ message: "Failed to fetch station budgets" });
+    }
+  });
+
+  app.get('/api/budget/station/:station', isAuthenticated, async (req, res) => {
+    try {
+      const station = req.params.station.toLowerCase();
+      const stationBudgetPath = path.join(__dirname, 'data', `${station}_budget_2025.json`);
+      
+      if (!fs.existsSync(stationBudgetPath)) {
+        return res.status(404).json({ message: "Station budget not found" });
+      }
+      
+      const stationBudgetData = JSON.parse(fs.readFileSync(stationBudgetPath, 'utf8'));
+      res.json(stationBudgetData);
+    } catch (error) {
+      console.error("Error fetching station budget:", error);
+      res.status(500).json({ message: "Failed to fetch station budget" });
+    }
+  });
+
+  // Consolidated budget routes
+  app.get('/api/budget/consolidated', isAuthenticated, async (req, res) => {
+    try {
+      const consolidatedBudgetPath = path.join(__dirname, 'data', 'consolidated_budget_2025.json');
+      
+      if (!fs.existsSync(consolidatedBudgetPath)) {
+        return res.status(404).json({ message: "Consolidated budget not found" });
+      }
+      
+      const consolidatedBudgetData = JSON.parse(fs.readFileSync(consolidatedBudgetPath, 'utf8'));
+      res.json(consolidatedBudgetData);
+    } catch (error) {
+      console.error("Error fetching consolidated budget:", error);
+      res.status(500).json({ message: "Failed to fetch consolidated budget" });
+    }
+  });
+
   app.get('/api/budget/summary', isAuthenticated, async (req, res) => {
     try {
       res.json(BUDGET_SUMMARY);

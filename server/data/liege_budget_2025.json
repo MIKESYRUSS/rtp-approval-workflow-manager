@@ -1,0 +1,749 @@
+{
+  "level": "local",
+  "organization": "Winners Chapel Liège",
+  "station": "liège",
+  "year": 2025,
+  "currency": "EUR",
+  "categories": [
+    {
+      "id": "liège_church_office",
+      "name": "Liège - CHURCH OFFICE",
+      "level": "local",
+      "station": "liège",
+      "totalBudget": 18032.92,
+      "allocated": 0,
+      "remaining": 18032.92,
+      "items": [
+        {
+          "description": "Theme of the year official banners EN&FR",
+          "justification": "In order to have a visual that reminds us of the prophetic vision of the year, in addition a recommendation of the past MIS",
+          "amount": 192.12,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Prophetic focus of the month Banners EN&FR",
+          "justification": "Another recommandation of the past Mis to let the members and invitees to know the season we are in, 39,20/month",
+          "amount": 940.8,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Special Events",
+          "justification": "(Church outreach and worker's event)",
+          "amount": 1000.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Facility repairs & maintenance",
+          "justification": "",
+          "amount": 1500.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Security bill",
+          "justification": "to secure the church with camera",
+          "amount": 360.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Water Rates",
+          "justification": "300   THE YEAR",
+          "amount": 300.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Electricity & Gas",
+          "justification": "250€  *  12 months",
+          "amount": 3000.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Computer - Maintenance & Support",
+          "justification": "20€     *   12 months",
+          "amount": 240.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Training",
+          "justification": "150€ * 4 for periodic training for core statutory members and workers",
+          "amount": 600.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Travels & susbsistence",
+          "justification": "25€      *   12 months(Déplacement et Voyages )",
+          "amount": 300.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Photocopying & Printing",
+          "justification": "30€      *  12 months(encres et papiers)",
+          "amount": 360.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Telehone & fax",
+          "justification": "100€    *  12 months    +INTERNET",
+          "amount": 1200.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Refreshment",
+          "justification": "100€      *     12 months",
+          "amount": 1200.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "11192.92",
+          "justification": "",
+          "amount": 6840.0,
+          "approved": true,
+          "station": "liège"
+        }
+      ],
+      "lastUpdated": "2025-01-01"
+    },
+    {
+      "id": "liège_children's_church",
+      "name": "Liège - CHILDREN'S CHURCH",
+      "level": "local",
+      "station": "liège",
+      "totalBudget": 600.0,
+      "allocated": 0,
+      "remaining": 600.0,
+      "items": [
+        {
+          "description": "Refreshment",
+          "justification": "Refreshment for the children provision of 50€ x 12 month",
+          "amount": 600.0,
+          "approved": true,
+          "station": "liège"
+        }
+      ],
+      "lastUpdated": "2025-01-01"
+    },
+    {
+      "id": "liège_covenant_ordinance",
+      "name": "Liège - COVENANT ORDINANCE",
+      "level": "local",
+      "station": "liège",
+      "totalBudget": 900.0,
+      "allocated": 0,
+      "remaining": 900.0,
+      "items": [
+        {
+          "description": "Communion cup",
+          "justification": "for communion services / clean & sanitory / no refrigeration needed",
+          "amount": 600.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Anointing Oil",
+          "justification": "For Anointing Services and diverse ministration",
+          "amount": 300.0,
+          "approved": true,
+          "station": "liège"
+        }
+      ],
+      "lastUpdated": "2025-01-01"
+    },
+    {
+      "id": "liège_covenant_squad",
+      "name": "Liège - COVENANT SQUAD",
+      "level": "local",
+      "station": "liège",
+      "totalBudget": 960.0,
+      "allocated": 0,
+      "remaining": 960.0,
+      "items": [
+        {
+          "description": "Refreshment during counting",
+          "justification": "providing some lite refreshment for the memberes counting after services",
+          "amount": 960.0,
+          "approved": true,
+          "station": "liège"
+        }
+      ],
+      "lastUpdated": "2025-01-01"
+    },
+    {
+      "id": "liège_harvesters",
+      "name": "Liège - HARVESTERS",
+      "level": "local",
+      "station": "liège",
+      "totalBudget": 360.0,
+      "allocated": 0,
+      "remaining": 360.0,
+      "items": [
+        {
+          "description": "Refreshment",
+          "justification": "For members after Outreach",
+          "amount": 360.0,
+          "approved": true,
+          "station": "liège"
+        }
+      ],
+      "lastUpdated": "2025-01-01"
+    },
+    {
+      "id": "liège_hospitality",
+      "name": "Liège - HOSPITALITY",
+      "level": "local",
+      "station": "liège",
+      "totalBudget": 3300.0,
+      "allocated": 0,
+      "remaining": 3300.0,
+      "items": [
+        {
+          "description": "Welcoming First timers",
+          "justification": "Refreshment to give to the first time whorshipers",
+          "amount": 1500.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Refreshment for 1st Timers Banquet",
+          "justification": "Providing Heavy Refreshment for the Banquet of  4 times a year 300 €",
+          "amount": 1200.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "2700",
+          "justification": "",
+          "amount": 600.0,
+          "approved": true,
+          "station": "liège"
+        }
+      ],
+      "lastUpdated": "2025-01-01"
+    },
+    {
+      "id": "liège_media",
+      "name": "Liège - MEDIA",
+      "level": "local",
+      "station": "liège",
+      "totalBudget": 110.0,
+      "allocated": 0,
+      "remaining": 110.0,
+      "items": [
+        {
+          "description": "Canva",
+          "justification": "for flyers design",
+          "amount": 110.0,
+          "approved": true,
+          "station": "liège"
+        }
+      ],
+      "lastUpdated": "2025-01-01"
+    },
+    {
+      "id": "liège_sanctuary",
+      "name": "Liège - SANCTUARY",
+      "level": "local",
+      "station": "liège",
+      "totalBudget": 600.0,
+      "allocated": 0,
+      "remaining": 600.0,
+      "items": [
+        {
+          "description": "Cleaning products",
+          "justification": "so we can keep the church clean",
+          "amount": 600.0,
+          "approved": true,
+          "station": "liège"
+        }
+      ],
+      "lastUpdated": "2025-01-01"
+    },
+    {
+      "id": "liège_yaf",
+      "name": "Liège - YAF",
+      "level": "local",
+      "station": "liège",
+      "totalBudget": 2600.0,
+      "allocated": 0,
+      "remaining": 2600.0,
+      "items": [
+        {
+          "description": "EYAC",
+          "justification": "The annual EYAC program will require us to organise a camping event. Several activities are organised (workshops, sports/entertainement activities, etc.). The budget will include : renting camping accomodations, food and refreshments, advertisements, organising activities and acquiring the necessary, etc.",
+          "amount": 500.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "AYAC",
+          "justification": "The annual summer program for youth.Several activities are organised (workshops, sports/entertainement activities, etc.). The budget will include : renting camping accomodations, food and refreshments, advertisements, organising activities and acquiring the necessary, etc. The summer convention will include more people than the easter convention (summer vacation, church growth, etc.)",
+          "amount": 500.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Christmas celebration",
+          "justification": "This budget will serve to organise a Christmas celebration event with a Christmas meal, small gifts, etc.",
+          "amount": 300.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "1300",
+          "justification": "",
+          "amount": 1300.0,
+          "approved": true,
+          "station": "liège"
+        }
+      ],
+      "lastUpdated": "2025-01-01"
+    },
+    {
+      "id": "liège_cmc",
+      "name": "Liège - CMC",
+      "level": "local",
+      "station": "liège",
+      "totalBudget": 600.0,
+      "allocated": 0,
+      "remaining": 600.0,
+      "items": [
+        {
+          "description": "refreshment",
+          "justification": "for cmc monthly meeting",
+          "amount": 600.0,
+          "approved": true,
+          "station": "liège"
+        }
+      ],
+      "lastUpdated": "2025-01-01"
+    },
+    {
+      "id": "liège_lookup_table",
+      "name": "Liège - Lookup Table",
+      "level": "local",
+      "station": "liège",
+      "totalBudget": 336116.0,
+      "allocated": 0,
+      "remaining": 336116.0,
+      "items": [
+        {
+          "description": "Gift Aid Recovered",
+          "justification": "",
+          "amount": 4640.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Income From All Services",
+          "justification": "",
+          "amount": 40.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Interest Received",
+          "justification": "",
+          "amount": 4100.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Paypal Receipts",
+          "justification": "",
+          "amount": 4200.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Shiloh Sacrifice income collected for HQ",
+          "justification": "",
+          "amount": 4930.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Advertisement and Publicity",
+          "justification": "",
+          "amount": 7315.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Audit Fees",
+          "justification": "",
+          "amount": 7555.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Bank Charges",
+          "justification": "",
+          "amount": 5540.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Bank Charges- Paypal",
+          "justification": "",
+          "amount": 5545.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Bookshop Cost Of Sales",
+          "justification": "",
+          "amount": 7345.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Bookshop Sales",
+          "justification": "",
+          "amount": 6300.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Church Gift Aid Envelopes",
+          "justification": "",
+          "amount": 5330.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Cleaning Costs",
+          "justification": "",
+          "amount": 5365.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Computer Supplies and Software (<£500)",
+          "justification": "",
+          "amount": 5435.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Electricity",
+          "justification": "",
+          "amount": 5385.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Employers NI",
+          "justification": "",
+          "amount": 7405.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "European Winners Convention Income",
+          "justification": "",
+          "amount": 6035.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Evangelism & Publicity",
+          "justification": "",
+          "amount": 5315.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Furniture & Fixtures (< £500)",
+          "justification": "",
+          "amount": 5320.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Gross Salaries Account",
+          "justification": "",
+          "amount": 7410.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Honorarium",
+          "justification": "",
+          "amount": 5425.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Hotel & Accomodation",
+          "justification": "",
+          "amount": 5310.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Hotel & Accomodation",
+          "justification": "",
+          "amount": 7310.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Insurance - Combined",
+          "justification": "",
+          "amount": 5455.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Insurance - Vehicles",
+          "justification": "",
+          "amount": 5460.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Internet Subscription",
+          "justification": "",
+          "amount": 5515.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Miscellaneous Service Costs",
+          "justification": "",
+          "amount": 5335.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Motor Vehicle Running Costs",
+          "justification": "",
+          "amount": 5475.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Office Consumables",
+          "justification": "",
+          "amount": 5495.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Other Bookshop Costs",
+          "justification": "",
+          "amount": 7350.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Other Equipment (< £500)",
+          "justification": "",
+          "amount": 5325.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Other Equipment (< £500)",
+          "justification": "",
+          "amount": 7325.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Other Financial charges",
+          "justification": "",
+          "amount": 5550.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Other Governance Expenses",
+          "justification": "",
+          "amount": 7560.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Other Premises Expenses",
+          "justification": "",
+          "amount": 5400.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Photocopying & Printing",
+          "justification": "",
+          "amount": 5480.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Postage & Couriers",
+          "justification": "",
+          "amount": 5490.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Premises Security",
+          "justification": "",
+          "amount": 5375.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Prof. Fees/ Consultants",
+          "justification": "",
+          "amount": 7430.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Refreshments",
+          "justification": "",
+          "amount": 5510.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Refreshments",
+          "justification": "",
+          "amount": 7510.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Rent & Rates",
+          "justification": "",
+          "amount": 7360.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Repairs & Maint -Day To Day",
+          "justification": "",
+          "amount": 5370.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Staff Relocation Expense Account",
+          "justification": "",
+          "amount": 7416.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Stationery",
+          "justification": "",
+          "amount": 5500.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Sundry Administative Expenses",
+          "justification": "",
+          "amount": 5525.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Suspense",
+          "justification": "",
+          "amount": 9900.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Telephone & Fax",
+          "justification": "",
+          "amount": 5505.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Training",
+          "justification": "",
+          "amount": 5465.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Travel & Subsistence",
+          "justification": "",
+          "amount": 5470.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Travel & Subsistence",
+          "justification": "",
+          "amount": 7470.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Travel & Subsistence",
+          "justification": "",
+          "amount": 7470.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Volunteer Expenses",
+          "justification": "",
+          "amount": 5420.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Waste Disposal",
+          "justification": "",
+          "amount": 5395.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Water Rates",
+          "justification": "",
+          "amount": 5380.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Website Costs",
+          "justification": "",
+          "amount": 5520.0,
+          "approved": true,
+          "station": "liège"
+        },
+        {
+          "description": "Welfare - MEMBERS",
+          "justification": "",
+          "amount": 5355.0,
+          "approved": true,
+          "station": "liège"
+        }
+      ],
+      "lastUpdated": "2025-01-01"
+    }
+  ],
+  "summary": {
+    "totalBudget": 364178.92,
+    "totalAllocated": 0,
+    "totalRemaining": 364178.92,
+    "categoriesCount": 11
+  }
+}
