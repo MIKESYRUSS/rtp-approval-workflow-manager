@@ -12,7 +12,7 @@ i18n
     fallbackLng: 'en',
     lng: 'fr',
     debug: true,
-    ns: ['nav', 'level', 'dashboard', 'compliance', 'filter'],
+    ns: ['nav', 'level', 'dashboard', 'compliance', 'filter', 'common'],
     defaultNS: 'nav',
     backend: {
       loadPath: '/locales/{{lng}}/{{ns}}.json'

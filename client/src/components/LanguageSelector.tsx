@@ -1,9 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import { Globe } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export function LanguageSelector() {
   const { language, setLanguage } = useI18n();
+  const { t } = useTranslation('common');
 
   return (
     <>
@@ -15,16 +17,18 @@ export function LanguageSelector() {
             variant={language === "fr" ? "default" : "ghost"}
             onClick={() => setLanguage("fr")}
             className="h-6 px-2 text-xs font-medium rounded-full transition-all hover:scale-105"
+            title={t('languages.french')}
           >
-            🇫🇷 FR
+            🇫🇷 {t('languages.french')}
           </Button>
           <Button
             size="sm"
             variant={language === "en" ? "default" : "ghost"}
             onClick={() => setLanguage("en")}
             className="h-6 px-2 text-xs font-medium rounded-full transition-all hover:scale-105"
+            title={t('languages.english')}
           >
-            🇬🇧 EN
+            🇬🇧 {t('languages.english')}
           </Button>
         </div>
       </div>
@@ -37,8 +41,9 @@ export function LanguageSelector() {
             variant={language === "fr" ? "default" : "ghost"}
             onClick={() => setLanguage("fr")}
             className="h-7 px-2 text-xs font-medium rounded-full transition-all active:scale-95"
+            title={t('languages.french')}
           >
-            🇫🇷 FR
+            🇫🇷 {language === "fr" ? t('languages.french') : "FR"}
           </Button>
           <div className="w-px h-4 bg-gray-300"></div>
           <Button
@@ -46,8 +51,9 @@ export function LanguageSelector() {
             variant={language === "en" ? "default" : "ghost"}
             onClick={() => setLanguage("en")}
             className="h-7 px-2 text-xs font-medium rounded-full transition-all active:scale-95"
+            title={t('languages.english')}
           >
-            🇬🇧 EN
+            🇬🇧 {language === "en" ? t('languages.english') : "EN"}
           </Button>
         </div>
       </div>

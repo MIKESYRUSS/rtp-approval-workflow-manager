@@ -27,5 +27,10 @@
   "amount": "Amount",
   "currency": "€",
   "yes": "Yes",
-  "no": "No"
+  "no": "No",
+  "languages": {
+    "french": "French",
+    "english": "English",
+    "select_language": "Select Language"
+  }
 }

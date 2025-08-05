@@ -27,5 +27,10 @@
   "amount": "Montant",
   "currency": "€",
   "yes": "Oui",
-  "no": "Non"
+  "no": "Non",
+  "languages": {
+    "french": "Français",
+    "english": "Anglais",
+    "select_language": "Choisir la langue"
+  }
 }
