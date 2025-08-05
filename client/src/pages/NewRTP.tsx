@@ -111,8 +111,8 @@ export default function NewRTP() {
       }
       
       toast({
-        title: t("common.error"),
-        description: "Failed to create RTP. Please try again.",
+        title: "Erreur",
+        description: "Échec de création du RTP. Veuillez réessayer.",
         variant: "destructive",
       });
     },
@@ -140,8 +140,8 @@ export default function NewRTP() {
   const onSubmit = async (data: RtpFormData) => {
     if (!signature) {
       toast({
-        title: t("common.error"),
-        description: "Digital signature is required",
+        title: "Erreur",
+        description: "Signature numérique requise",
         variant: "destructive",
       });
       return;
@@ -149,8 +149,8 @@ export default function NewRTP() {
 
     if (files.length === 0) {
       toast({
-        title: t("common.error"),
-        description: "At least one attachment is required",
+        title: "Erreur",
+        description: "Au moins un fichier joint est requis",
         variant: "destructive",
       });
       return;
@@ -178,8 +178,8 @@ export default function NewRTP() {
 
   const saveDraft = () => {
     toast({
-      title: "Draft Saved",
-      description: "Your RTP has been saved as a draft",
+      title: "Brouillon sauvegardé",
+      description: "Votre RTP a été sauvegardé comme brouillon",
     });
   };
 
@@ -194,12 +194,12 @@ export default function NewRTP() {
             <Link href="/">
               <Button variant="ghost" size="sm">
                 <ArrowLeft className="h-4 w-4 mr-2" />
-                Back to Dashboard
+                Retour au tableau de bord
               </Button>
             </Link>
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">{t("rtp.new_request")}</h1>
-              <p className="text-sm text-gray-600">{t("rtp.form_description")}</p>
+              <h1 className="text-2xl font-bold text-gray-900">Nouvelle demande RTP</h1>
+              <p className="text-sm text-gray-600">Créer une nouvelle demande de paiement avec workflow d'approbation complet</p>
             </div>
           </div>
         </div>
@@ -208,7 +208,7 @@ export default function NewRTP() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <Card>
           <CardHeader>
-            <CardTitle>{t("rtp.new_request")}</CardTitle>
+            <CardTitle>Nouvelle demande RTP</CardTitle>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -219,7 +219,7 @@ export default function NewRTP() {
                   name="type"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t("form.rtp_type")}</FormLabel>
+                      <FormLabel>Type de RTP</FormLabel>
                       <FormControl>
                         <RadioGroup
                           onValueChange={field.onChange}
@@ -230,14 +230,14 @@ export default function NewRTP() {
                             <RadioGroupItem value="rof" id="rof" />
                             <Label htmlFor="rof" className="flex-1">
                               <div className="font-medium">ROF</div>
-                              <div className="text-sm text-gray-500">{t("form.rof_description")}</div>
+                              <div className="text-sm text-gray-500">Dépenses courantes et récurrentes</div>
                             </Label>
                           </div>
                           <div className="flex items-center space-x-2 border border-gray-200 rounded-lg p-4 hover:border-primary">
                             <RadioGroupItem value="capex" id="capex" />
                             <Label htmlFor="capex" className="flex-1">
                               <div className="font-medium">CAPEX</div>
-                              <div className="text-sm text-gray-500">{t("form.capex_description")}</div>
+                              <div className="text-sm text-gray-500">Acquisitions d'équipements et investissements</div>
                             </Label>
                           </div>
                         </RadioGroup>
@@ -253,11 +253,11 @@ export default function NewRTP() {
                   name="level"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t("form.approval_level")}</FormLabel>
+                      <FormLabel>Niveau d'approbation</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder={t("form.select_level")} />
+                            <SelectValue placeholder="Sélectionner le niveau" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -276,11 +276,11 @@ export default function NewRTP() {
                   name="description"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t("form.description")}</FormLabel>
+                      <FormLabel>Description</FormLabel>
                       <FormControl>
                         <Textarea
                           {...field}
-                          placeholder={t("form.description_placeholder")}
+                          placeholder="Décrivez brièvement l'objet de cette demande..."
                           className="h-24"
                         />
                       </FormControl>
@@ -295,11 +295,11 @@ export default function NewRTP() {
                   name="justification"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t("form.justification")}</FormLabel>
+                      <FormLabel>Justification</FormLabel>
                       <FormControl>
                         <Textarea
                           {...field}
-                          placeholder={t("form.justification_placeholder")}
+                          placeholder="Expliquez pourquoi cette dépense est nécessaire..."
                           className="h-24"
                         />
                       </FormControl>
@@ -314,11 +314,11 @@ export default function NewRTP() {
                   name="unitBeneficiary"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Unit Beneficiary</FormLabel>
+                      <FormLabel>Unité bénéficiaire</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select unit beneficiary" />
+                            <SelectValue placeholder="Sélectionner l'unité bénéficiaire" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -340,11 +340,11 @@ export default function NewRTP() {
                   name="unitBudgetCategory"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Unit Budget Category</FormLabel>
+                      <FormLabel>Catégorie budgétaire de l'unité</FormLabel>
                       <FormControl>
                         <Input
                           {...field}
-                          placeholder="Enter the specific budget line for this unit"
+                          placeholder="Entrer la ligne budgétaire spécifique pour cette unité"
                           className="w-full"
                         />
                       </FormControl>
@@ -359,7 +359,7 @@ export default function NewRTP() {
                   name="amount"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t("form.amount")}</FormLabel>
+                      <FormLabel>Montant</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <span className="absolute left-3 top-2 text-gray-500">€</span>
@@ -379,12 +379,12 @@ export default function NewRTP() {
 
                 {/* File Attachments */}
                 <div>
-                  <Label className="text-sm font-medium">{t("form.attachments")}</Label>
+                  <Label className="text-sm font-medium">Pièces jointes</Label>
                   <div className="mt-2">
                     <FileUpload
                       onFilesChange={setFiles}
-                      title={t("form.upload_files")}
-                      description={t("form.supporting_docs_description")}
+                      title="Télécharger les fichiers"
+                      description="Documents justificatifs obligatoires (PDF, DOC, XLS, images)"
                       maxFiles={10}
                     />
                   </div>
@@ -392,7 +392,7 @@ export default function NewRTP() {
 
                 {/* Digital Signature */}
                 <div>
-                  <Label className="text-sm font-medium">{t("form.digital_signature")}</Label>
+                  <Label className="text-sm font-medium">Signature numérique</Label>
                   <div className="mt-2">
                     <SignatureCanvas
                       onSignatureChange={setSignature}
@@ -411,7 +411,7 @@ export default function NewRTP() {
                     className="flex-1"
                     disabled={isSubmitting}
                   >
-                    {t("form.save_draft")}
+                    Sauvegarder brouillon
                   </Button>
                   <Button
                     type="submit"
@@ -421,10 +421,10 @@ export default function NewRTP() {
                     {isSubmitting ? (
                       <>
                         <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                        Submitting...
+                        Soumission...
                       </>
                     ) : (
-                      t("form.submit_rtp")
+                      "Soumettre RTP"
                     )}
                   </Button>
                 </div>
